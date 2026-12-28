@@ -1,13 +1,13 @@
 # Agent Token Benchmarks
 
-Reproducible, automated sandbox benchmarks for reducing token usage and context-window bloat in AI coding agents (Claude Code, Cursor, Codex, MCP).
+Reproducible, automated sandbox benchmarks for reducing token usage and context-window bloat in AI coding agents: **Claude Code**, **OpenAI Codex**, **Google Antigravity**, **Grok Build (formerly Cursor)**, **OpenCode**, **GitHub Copilot**, and **MCP**.
 
 **Telegram Channel (4 benchmarks/week):** [t.me/AgentTokenBench](https://t.me/AgentTokenBench)
 
 ## Methodology & Ground Rules
 
 - **Automated reproducible tests:** Every benchmark runs inside an isolated, token-free Linux sandbox with a runnable script committed here.
-- **Same input, before vs. after:** We measure exact lines, UTF-8 characters, and estimated tokens (`ceil(chars / 4)` unless an exact tokenizer is stated) on identical inputs.
+- **Same input, before vs. after:** We measure exact lines, UTF-8 bytes/characters, and estimated tokens (`ceil(chars / 4)` unless an exact offline tokenizer is stated) on identical inputs.
 - **Measured scope only:** Reducing one command's tool output by 50% does **not** mean 50% off your monthly API bill. We only claim what was actually measured.
 - **Information-loss checks:** Every test explicitly checks whether compression or filtering drops errors, stack traces, or critical code context.
 
@@ -16,6 +16,15 @@ Reproducible, automated sandbox benchmarks for reducing token usage and context-
 | # | Date (UTC) | Topic | Best Practical Command | Tool Output Reduction | Info-Loss Check | Reproducible Files |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **001** | 2026-12-28 | `git diff` context & lockfile exclusion | `git diff -U1 -- . ':!package-lock.json'` | **-50.4%** (`9,920 -> 4,920` chars / `~2,480 -> ~1,230` est. tokens) | Passes: keeps all code edits & `if` guard context (`-U0` drops guard context; `--stat` drops all hunks) | [bench.py](benchmarks/001_git_diff_context/bench.py) · [results.json](benchmarks/001_git_diff_context/results.json) |
+
+## Upcoming Reproducible Benchmarks
+
+- `#002` — MCP Tool Schema `anyOf`-to-String Collapse & Docstring Snapshotter (with round-trip parser check)
+- `#003` — Prompt-Cache Prefix Ordering & 20-Block Lookback Cost Simulator (`0.05x` read vs `1.25x/2.0x` write traps)
+- `#004` — Test-Runner (`unittest`) Failure-Only Output Filter (exit-code & assertion diff check)
+- `#005` — Lazy vs. Eager MCP Tool-Catalog Simulator (50-turn BM25 Tool Search vs. cache-breaking RAG prefilter)
+- `#006` — JSON vs. Compact JSON vs. YAML vs. CSV/TSV vs. TOON Matrix + delimiter-injection fuzzing
+- `#007` — `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` Bloat & Config-Smell Static Linter
 
 ## Run Any Benchmark Locally
 
