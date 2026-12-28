@@ -1,0 +1,73 @@
+{
+  "benchmark_id": "001_git_diff_context",
+  "date_utc": "2026-12-28",
+  "mode": "Automated reproducible sandbox benchmark",
+  "environment": {
+    "git": "git version 2.39.5",
+    "python": "3.11.2",
+    "os": "Linux 6.12.105+",
+    "token_metric": "est_tokens = ceil(chars / 4) (heuristic; exact chars/lines reported alongside)"
+  },
+  "results": [
+    {
+      "label": "git diff (default -U3)",
+      "cmd": "git diff",
+      "lines": 258,
+      "chars": 9920,
+      "est_tokens": 2480,
+      "reduction_pct": 0.0,
+      "has_all_code_edits": true,
+      "has_guard_context": true
+    },
+    {
+      "label": "git diff -U1",
+      "cmd": "git diff -U1",
+      "lines": 207,
+      "chars": 8892,
+      "est_tokens": 2223,
+      "reduction_pct": 10.4,
+      "has_all_code_edits": true,
+      "has_guard_context": true
+    },
+    {
+      "label": "git diff -U0",
+      "cmd": "git diff -U0",
+      "lines": 159,
+      "chars": 7659,
+      "est_tokens": 1915,
+      "reduction_pct": 22.8,
+      "has_all_code_edits": true,
+      "has_guard_context": false
+    },
+    {
+      "label": "git diff -- ':!package-lock.json'",
+      "cmd": "git diff -- . :!package-lock.json",
+      "lines": 160,
+      "chars": 5904,
+      "est_tokens": 1476,
+      "reduction_pct": 40.5,
+      "has_all_code_edits": true,
+      "has_guard_context": true
+    },
+    {
+      "label": "git diff -U1 -- ':!package-lock.json'",
+      "cmd": "git diff -U1 -- . :!package-lock.json",
+      "lines": 112,
+      "chars": 4920,
+      "est_tokens": 1230,
+      "reduction_pct": 50.4,
+      "has_all_code_edits": true,
+      "has_guard_context": true
+    },
+    {
+      "label": "git diff --stat",
+      "cmd": "git diff --stat",
+      "lines": 10,
+      "chars": 364,
+      "est_tokens": 91,
+      "reduction_pct": 96.3,
+      "has_all_code_edits": false,
+      "has_guard_context": false
+    }
+  ]
+}
