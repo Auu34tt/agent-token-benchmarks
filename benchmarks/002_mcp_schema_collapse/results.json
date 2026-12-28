@@ -1,0 +1,56 @@
+{
+  "benchmark_id": "002",
+  "title": "MCP Schema anyOf-to-String Collapse & Docstring Snapshotter",
+  "environment": {
+    "python": "3.11.2",
+    "os": "Linux-6.12.105+-x86_64-with-glibc2.36",
+    "tokenizer_note": "est_tokens uses ceil(chars/4); exact bytes & chars also reported",
+    "tool_count": 8
+  },
+  "before_pretty_raw_mcp": {
+    "lines": 441,
+    "chars": 12574,
+    "utf8_bytes": 12574,
+    "est_tokens_ceil_chars_div_4": 3144
+  },
+  "after_collapsed_pretty": {
+    "lines": 288,
+    "chars": 7051,
+    "utf8_bytes": 7051,
+    "est_tokens_ceil_chars_div_4": 1763,
+    "char_reduction_pct": 43.9
+  },
+  "after_collapsed_compact": {
+    "lines": 1,
+    "chars": 4359,
+    "utf8_bytes": 4359,
+    "est_tokens_ceil_chars_div_4": 1090,
+    "char_reduction_pct": 65.3
+  },
+  "info_loss_check": {
+    "tool_names_required_types_enums_identical": true,
+    "null_anyof_wrappers_removed": 14,
+    "dropped_docstring_hints": [
+      "limit range (1-100) from search_issues docstring",
+      "explicit nullable signal (anyOf null) if a strict validator requires it",
+      "default-branch fallback note from get_file_contents docstring"
+    ]
+  },
+  "sample_tool_before_lines": [
+    "[",
+    "  {",
+    "    \"name\": \"search_issues\",",
+    "    \"description\": \"Search repository issues by keyword, status, label, or assignee.\\n\\nArgs:\\n    repo: Full repository identifier in owner/name format.\\n    query: Free-text search string matched against title and body.\\n    state: Filter by issue state (open, closed, or all).\\n    labels: Optional list of label names to match.\\n    assignee: Optional username of the assigned developer.\\n    limit: Maximum number of issues to return (1-100).\\n\",",
+    "    \"inputSchema\": {",
+    "      \"title\": \"search_issuesArguments\",",
+    "      \"type\": \"object\",",
+    "      \"properties\": {",
+    "        \"repo\": {",
+    "          \"title\": \"Repo\",",
+    "          \"type\": \"string\",",
+    "          \"description\": \"Full repository identifier in owner/name format\"",
+    "        },",
+    "        \"query\": {"
+  ],
+  "sample_tool_after_compact_snippet": "[{\"name\":\"search_issues\",\"description\":\"Search repository issues by keyword, status, label, or assignee.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"repo\":{\"type\":\"string\",\"description\":\"Full repository identifier in owner/name format\"},\"query\":{\"type\":\"string\",\"description\":\""
+}
