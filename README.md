@@ -2,7 +2,7 @@
 
 Reproducible, automated sandbox benchmarks for reducing token usage and context-window bloat in AI coding agents (Claude Code, Cursor, Codex, MCP).
 
-**Telegram Channel (4 benchmarks/week):** [t.me/OpenCodeAITools](https://t.me/OpenCodeAITools)
+**Telegram Channel (4 benchmarks/week):** [t.me/AgentTokenBench](https://t.me/AgentTokenBench)
 
 ## Methodology & Ground Rules
 
