@@ -1,18 +1,28 @@
-# Daily Open-Source AI Tools & Coding Utilities
+# Agent Token Benchmarks
 
-A daily curated list of practical, free, and open-source AI tools, GitHub repos, and coding utilities—no hype, only tested links and concise summaries.
+Reproducible, automated sandbox benchmarks for reducing token usage and context-window bloat in AI coding agents (Claude Code, Cursor, Codex, MCP).
 
-> **Get daily picks on Telegram:** [Join Open Source AI Tools & Coding](https://t.me/+GJYihIaEAmwyNTlk) (`@OpenCodeAITools`)
+**Telegram Channel (4 benchmarks/week):** [t.me/OpenCodeAITools](https://t.me/OpenCodeAITools)
 
-## Curated Tools
+## Methodology & Ground Rules
 
-| Date | Repository | What It Does | Stack / License | Key Caveat |
-| :--- | :--- | :--- | :--- | :--- |
-| 2026-12-26 | [rtk-ai/rtk](https://github.com/rtk-ai/rtk) | CLI proxy that compresses noisy shell output before it reaches coding agents, reducing token waste. | Rust / Apache-2.0 | Independent tests show ~50% savings on average (up to 90% on noisy commands), so gains vary by workflow. |
-| 2026-12-25 | [pydantic/monty](https://github.com/pydantic/monty) | Minimal, secure Python sandbox built in Rust for running AI-generated code safely. | Rust / Python | Intentionally restricted subset—not a drop-in replacement for full CPython workloads. |
-| 2026-12-25 | [pingdotgg/t3code](https://github.com/pingdotgg/t3code) | Clean TypeScript interface for managing coding agents such as Claude Code and Codex. | TypeScript / MIT | Requires your own agent CLIs or API access. |
-| 2026-12-25 | [alibaba/open-code-review](https://github.com/alibaba/open-code-review) | Hybrid deterministic + LLM code review workflow that balances rule checks with AI reasoning. | Open Source | Needs repository integration and tuning to avoid noisy review comments. |
+- **Automated reproducible tests:** Every benchmark runs inside an isolated, token-free Linux sandbox with a runnable script committed here.
+- **Same input, before vs. after:** We measure exact lines, UTF-8 characters, and estimated tokens (`ceil(chars / 4)` unless an exact tokenizer is stated) on identical inputs.
+- **Measured scope only:** Reducing one command's tool output by 50% does **not** mean 50% off your monthly API bill. We only claim what was actually measured.
+- **Information-loss checks:** Every test explicitly checks whether compression or filtering drops errors, stack traces, or critical code context.
+
+## Published Benchmarks
+
+| # | Date (UTC) | Topic | Best Practical Command | Tool Output Reduction | Info-Loss Check | Reproducible Files |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **001** | 2026-12-28 | `git diff` context & lockfile exclusion | `git diff -U1 -- . ':!package-lock.json'` | **-50.4%** (`9,920 -> 4,920` chars / `~2,480 -> ~1,230` est. tokens) | Passes: keeps all code edits & `if` guard context (`-U0` drops guard context; `--stat` drops all hunks) | [bench.py](benchmarks/001_git_diff_context/bench.py) · [results.json](benchmarks/001_git_diff_context/results.json) |
+
+## Run Any Benchmark Locally
+
+```bash
+python3 benchmarks/001_git_diff_context/bench.py
+```
 
 ---
 
-Suggest an open-source tool or send feedback via [@OpenCodeAIToolsBot](https://t.me/OpenCodeAIToolsBot) (replies within 24h).
+*Legacy pre-pivot tool notes (unbenchmarked) were moved to [`archive/legacy_posts_2026-12-27.md`](archive/legacy_posts_2026-12-27.md).*
