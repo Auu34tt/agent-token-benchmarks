@@ -1,0 +1,125 @@
+{
+  "benchmark_id": "004_unittest_failure_only_filter",
+  "title": "Unittest Failure-Only Output Filter vs. Verbose Test Runner Bloat",
+  "date_utc": "2026-12-30",
+  "mode": "Automated reproducible sandbox benchmark",
+  "environment": {
+    "python": "3.11.2",
+    "os": "Linux 6.12.105+",
+    "token_metric": "est_tokens = ceil(chars / 4); exact lines, chars, and UTF-8 bytes reported alongside"
+  },
+  "suite_profile": {
+    "total_tests": 120,
+    "passed": 114,
+    "failed_assertions": 1,
+    "errors": 3,
+    "skipped": 2
+  },
+  "strategies": {
+    "raw_verbose_unittest": {
+      "single_run": {
+        "lines": 523,
+        "chars": 68831,
+        "utf8_bytes": 68831,
+        "est_tokens": 17208
+      },
+      "info_loss_audit": {
+        "failing_test_names_preserved": true,
+        "exact_errors_and_diffs_preserved": true,
+        "user_file_and_line_numbers_preserved": true,
+        "totals_summary_preserved": true,
+        "info_loss_pct": 0.0
+      },
+      "debug_loop_12_turns": {
+        "turns": 12,
+        "test_runs": 3,
+        "final_context_tokens": 62824,
+        "raw_cumulative_input_tokens": 511792,
+        "effective_cached_units": 100978.4,
+        "illustrative_cached_usd": 0.3029,
+        "illustrative_uncached_usd": 1.5354
+      }
+    },
+    "standard_unittest_with_logs": {
+      "single_run": {
+        "lines": 403,
+        "chars": 56928,
+        "utf8_bytes": 56928,
+        "est_tokens": 14232
+      },
+      "info_loss_audit": {
+        "failing_test_names_preserved": true,
+        "exact_errors_and_diffs_preserved": true,
+        "user_file_and_line_numbers_preserved": true,
+        "totals_summary_preserved": true,
+        "info_loss_pct": 0.0
+      },
+      "debug_loop_12_turns": {
+        "turns": 12,
+        "test_runs": 3,
+        "final_context_tokens": 53896,
+        "raw_cumulative_input_tokens": 440368,
+        "effective_cached_units": 86693.6,
+        "illustrative_cached_usd": 0.2601,
+        "illustrative_uncached_usd": 1.3211
+      }
+    },
+    "failure_only_compact_filter": {
+      "single_run": {
+        "lines": 36,
+        "chars": 1920,
+        "utf8_bytes": 1920,
+        "est_tokens": 480
+      },
+      "info_loss_audit": {
+        "failing_test_names_preserved": true,
+        "exact_errors_and_diffs_preserved": true,
+        "user_file_and_line_numbers_preserved": true,
+        "totals_summary_preserved": true,
+        "info_loss_pct": 0.0
+      },
+      "debug_loop_12_turns": {
+        "turns": 12,
+        "test_runs": 3,
+        "final_context_tokens": 12640,
+        "raw_cumulative_input_tokens": 110320,
+        "effective_cached_units": 20684.0,
+        "illustrative_cached_usd": 0.0621,
+        "illustrative_uncached_usd": 0.331
+      }
+    },
+    "naive_one_line_truncation": {
+      "single_run": {
+        "lines": 6,
+        "chars": 464,
+        "utf8_bytes": 464,
+        "est_tokens": 116
+      },
+      "info_loss_audit": {
+        "failing_test_names_preserved": true,
+        "exact_errors_and_diffs_preserved": false,
+        "user_file_and_line_numbers_preserved": false,
+        "totals_summary_preserved": true,
+        "info_loss_pct": 50.0
+      },
+      "debug_loop_12_turns": {
+        "turns": 12,
+        "test_runs": 3,
+        "final_context_tokens": 11548,
+        "raw_cumulative_input_tokens": 101584,
+        "effective_cached_units": 18936.8,
+        "illustrative_cached_usd": 0.0568,
+        "illustrative_uncached_usd": 0.3048
+      }
+    }
+  },
+  "comparisons": {
+    "single_run_reduction_vs_verbose_pct": 97.2,
+    "single_run_reduction_vs_standard_pct": 96.6,
+    "single_run_multiplier_vs_verbose": 35.85,
+    "loop_12_turn_cached_reduction_vs_verbose_pct": 79.5,
+    "loop_12_turn_cached_multiplier_vs_verbose": 4.88,
+    "loop_12_turn_raw_input_reduction_vs_verbose_pct": 78.4
+  },
+  "sample_filtered_output": "SUMMARY: Ran 120 tests in 0.008s | FAILED (failures=1, errors=3, skipped=2)\n---\nERROR: test_zero_total_tokens_edge_case (test_suite.TestBillingSuite.test_zero_total_tokens_edge_case)\n  File \"test_suite.py\", line 45, in test_zero_total_tokens_edge_case\n    self.assertEqual(compute_cache_discount(0, 0), 0.0)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"test_suite.py\", line 12, in compute_cache_discount\n    return (read_tokens * rate) / total\n           ~~~~~~~~~~~~~~~~~~~^~~~~~~~~\nZeroDivisionError: float division by zero\n---\nERROR: test_missing_tool_fallback (test_suite.TestMcpRouterSuite.test_missing_tool_fallback)\n  File \"test_suite.py\", line 50, in test_missing_tool_fallback\n    res = resolve_mcp_tool({\"read_file\": {\"schema\": \"v1\"}}, \"search_code\")\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"test_suite.py\", line 17, in resolve_mcp_tool\n    return registry[name]\n           ~~~~~~~~^^^^^^\nKeyError: 'search_code'\n---\nERROR: test_none_leaf_rules_handling (test_suite.TestRulesLoaderSuite.test_none_leaf_rules_handling)\n  File \"test_suite.py\", line 63, in test_none_leaf_rules_handling\n    self.assertEqual(merge_rule_scopes([\"no-secrets\"], None), [\"no-secrets\"])\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"test_suite.py\", line 28, in merge_rule_scopes\n    return root_rules + leaf_rules\n           ~~~~~~~~~~~^~~~~~~~~~~~\nTypeError: can only concatenate list (not \"NoneType\") to list\n---\nFAIL: test_header_percentage_format (test_suite.TestContextBudgetSuite.test_header_percentage_format)\n  File \"test_suite.py\", line 58, in test_header_percentage_format\n    self.assertEqual(actual, \"budget=200000 used=45000 pct=22.50%\")\nAssertionError: 'budget=200000 used=45000 pct=22.5%' != 'budget=200000 used=45000 pct=22.50%'\n- budget=200000 used=45000 pct=22.5%\n+ budget=200000 used=45000 pct=22.50%\n?                                  +"
+}
