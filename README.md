@@ -17,18 +17,21 @@ Reproducible, automated sandbox benchmarks for reducing token usage and context-
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **001** | 2026-12-28 | `git diff` context & lockfile exclusion | `git diff -U1 -- . ':!package-lock.json'` | **-50.4%** (`9,920 -> 4,920` chars / `~2,480 -> ~1,230` est. tokens) | Passes: keeps all code edits & `if` guard context (`-U0` drops guard context; `--stat` drops all hunks) | [bench.py](benchmarks/001_git_diff_context/bench.py) · [results.json](benchmarks/001_git_diff_context/results.json) |
 | **002** | 2026-12-28 | MCP schema `anyOf` collapse & docstring trim | Strip `title`, collapse `anyOf:[T,null]`→`T`, compact JSON | **-65.3%** compact (`12,574 -> 4,359` chars / `~3,144 -> ~1,090` est. tokens; **-43.9%** pretty) | Core contract intact (`required`, types, enums); drops 14 `null` wrappers & docstring `Args:` range hints | [bench.py](benchmarks/002_mcp_schema_collapse/bench.py) · [results.json](benchmarks/002_mcp_schema_collapse/results.json) |
-| **003** | 2026-12-30 | Prompt-cache prefix ordering traps (20-turn) | Pin static rules + sorted MCP catalog; move timestamp/SHA to latest user turn | **-89.0%** effective input units (`274,887.5 -> 30,106.7`; **9.13×** cheaper vs. broken top prefix; **-53.7%** vs. volatile mid-prefix) | Passes: timestamp, branch & Git SHA remain 100% visible; MCP contracts identical (caveat: stale timestamps stay in older turns) | [bench.py](benchmarks/003_prompt_cache_prefix_traps/bench.py) · [results.json](benchmarks/003_prompt_cache_prefix_traps/results.json) |
+| **003** | 2026-12-30 | Prompt-cache prefix ordering traps (20-turn) | Pin static rules + sorted MCP catalog; move timestamp/SHA to latest user turn | **-89.0%** effective input units (`274,887.5 -> 30,106.7`; **9.13×** cheaper vs. broken top prefix; **-53.7%** vs. volatile mid-prefix) | Passes: timestamp, branch & Git SHA remain 100% visible; MCP contracts identical (caveat: stale timestamps stay in older turns) | [README.md](benchmarks/003_prompt_cache_prefix_traps/README.md) · [bench.py](benchmarks/003_prompt_cache_prefix_traps/bench.py) · [results.json](benchmarks/003_prompt_cache_prefix_traps/results.json) |
+| **004** | 2026-12-30 | `unittest` failure-only output filter (120-test suite + 12-turn debug loop) | 3-state failure-only Python filter (strips passing lines & `INFO` logs, keeps user frames & diffs) | **-97.2%** single run (`68,831 -> 1,920` bytes / `~17,208 -> ~480` est. tokens; **35.85×** smaller); **-79.5%** 12-turn cached loop (**4.88×**) | Passes (`0.0%` loss): keeps all failing test names, `file:line`, assertion diffs & totals (naive 1-line control fails at `50.0%` loss) | [README.md](benchmarks/004_unittest_failure_only_filter/README.md) · [bench.py](benchmarks/004_unittest_failure_only_filter/bench.py) · [results.json](benchmarks/004_unittest_failure_only_filter/results.json) · [chart.svg](benchmarks/004_unittest_failure_only_filter/chart.svg) |
 
 ## Deep-Dive Articles (Dev.to)
 
-Long-form reproducible benchmark analyses and optimization guides are published regularly in the **Agent Token Benchmarks** series on [dev.to/auu34tt](https://dev.to/auu34tt) and indexed here as they go live.
+Long-form reproducible benchmark analyses and optimization guides are published regularly on [dev.to/auu34tt](https://dev.to/auu34tt):
+
+- **2026-12-30:** [Stop Feeding 17K Tokens of Passing Tests to Coding Agents (-97.2% Output, 0% Info Loss)](https://dev.to/auu34tt/stop-feeding-17k-tokens-of-passing-tests-to-coding-agents-972-output-0-info-loss-5704)
 
 ## Upcoming Reproducible Benchmarks
 
-- Test-Runner (`unittest`) Failure-Only Output Filter (exit-code & assertion diff check)
 - Lazy vs. Eager MCP Tool-Catalog Simulator (50-turn BM25 Tool Search vs. cache-breaking RAG prefilter)
 - JSON vs. Compact JSON vs. YAML vs. CSV/TSV vs. TOON Matrix + delimiter-injection fuzzing
 - `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` Bloat & Config-Smell Static Linter
+- `git status` & `git log` Compact Summary Filter
 
 ## Run Any Benchmark Locally
 
@@ -36,6 +39,7 @@ Long-form reproducible benchmark analyses and optimization guides are published 
 python3 benchmarks/001_git_diff_context/bench.py
 python3 benchmarks/002_mcp_schema_collapse/bench.py
 python3 benchmarks/003_prompt_cache_prefix_traps/bench.py
+python3 benchmarks/004_unittest_failure_only_filter/bench.py
 ```
 
 ---
