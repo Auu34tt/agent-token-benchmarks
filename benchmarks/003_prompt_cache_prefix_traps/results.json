@@ -1,0 +1,83 @@
+{
+  "benchmark_id": "003_prompt_cache_prefix_traps",
+  "title": "Prompt-Cache Prefix Ordering Traps in Coding Agents",
+  "date_utc": "2026-12-30",
+  "mode": "Automated reproducible sandbox benchmark",
+  "environment": {
+    "python": "3.11.2",
+    "os": "Linux 6.12.105+",
+    "token_metric": "est_tokens = ceil(chars / 4); exact UTF-8 bytes/chars/lines reported",
+    "pricing_model": {
+      "uncached_input": 1.0,
+      "cache_write": 1.25,
+      "cache_read": 0.05,
+      "illustrative_usd_per_1m_uncached_input": 3.0
+    }
+  },
+  "static_prefix_measured": {
+    "lines": 252,
+    "chars": 23459,
+    "utf8_bytes": 23459,
+    "est_tokens": 5865
+  },
+  "results": {
+    "broken_top": {
+      "strategy": "broken_top",
+      "turns": 20,
+      "total_raw_input_tokens": 219910,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 219910,
+      "cache_breaks_after_turn_1": 19,
+      "effective_cost_token_units": 274887.5,
+      "illustrative_usd_at_3_per_1m": 0.8247,
+      "cumulative_cost_units_by_turn": [
+        7961.2, 16531.2, 25710.0, 35497.5, 45893.8,
+        56898.8, 68512.5, 80735.0, 93566.2, 107006.2,
+        121055.0, 135712.5, 150978.8, 166853.8, 183337.5,
+        200430.0, 218131.2, 236441.2, 255360.0, 274887.5
+      ]
+    },
+    "volatile_mid": {
+      "strategy": "volatile_mid",
+      "turns": 20,
+      "total_raw_input_tokens": 219910,
+      "cache_read_tokens": 174856,
+      "cache_write_tokens": 45054,
+      "cache_breaks_after_turn_1": 4,
+      "effective_cost_token_units": 65060.3,
+      "illustrative_usd_at_3_per_1m": 0.1952,
+      "cumulative_cost_units_by_turn": [
+        7961.2, 8907.6, 9878.4, 10873.5, 17125.0,
+        18168.8, 19236.9, 20329.4, 29015.9, 30157.1,
+        31322.6, 32512.5, 43634.0, 44872.6, 46135.5,
+        47422.8, 60979.2, 62315.2, 63675.6, 65060.3
+      ]
+    },
+    "stable_prefix": {
+      "strategy": "stable_prefix",
+      "turns": 20,
+      "total_raw_input_tokens": 219910,
+      "cache_read_tokens": 203984,
+      "cache_write_tokens": 15926,
+      "cache_breaks_after_turn_1": 0,
+      "effective_cost_token_units": 30106.7,
+      "illustrative_usd_at_3_per_1m": 0.0903,
+      "cumulative_cost_units_by_turn": [
+        7961.2, 8907.6, 9878.4, 10873.5, 11893.0,
+        12936.8, 14004.9, 15097.4, 16214.2, 17355.5,
+        18521.0, 19710.9, 20925.2, 22163.8, 23426.7,
+        24714.0, 26025.7, 27361.7, 28722.0, 30106.7
+      ]
+    }
+  },
+  "comparison": {
+    "stable_vs_broken_cost_reduction_pct": 89.0,
+    "broken_vs_stable_cost_multiplier": 9.13,
+    "stable_vs_volatile_cost_reduction_pct": 53.7
+  },
+  "info_loss_check": {
+    "timestamp_and_git_sha_still_visible_to_model": true,
+    "mcp_tool_contracts_identical": true,
+    "caveat": "Moving dynamic state to the latest user turn preserves full visibility, but stale timestamps remain in older turns of the transcript."
+  }
+}
