@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Token Benchmarks — Interactive Simulator</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #0b1120;
+      color: #e2e8f0;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(51, 65, 85, 0.75);
+      backdrop-filter: blur(8px);
+    }
+    .tab-active {
+      background: linear-gradient(135deg, #059669, #0d9488);
+      color: #ffffff;
+      border-color: #10b981;
+    }
+    .code-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    input[type="range"] {
+      accent-color: #10b981;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden rounded-lg border border-emerald-500/50 bg-slate-900 px-4 py-2.5 text-sm font-medium text-emerald-300 shadow-xl"></div>
+
+  <header class="border-b border-slate-800/80 bg-slate-950/70 sticky top-0 z-40 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 font-bold text-sm">
+          ATB
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">Agent Token Benchmarks</h1>
+          <p class="text-xs text-slate-400">Reproducible Context, Cache &amp; Tool-Output Simulator</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-xs">
+        <a href="https://github.com/Auu34tt/agent-token-benchmarks" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 font-medium text-slate-200 hover:border-emerald-500/60 hover:text-emerald-300 transition">
+          GitHub Repo
+        </a>
+        <a href="https://t.me/AgentTokenBench" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-emerald-600 px-3 py-1.5 font-semibold text-white hover:bg-emerald-500 transition">
+          @AgentTokenBench
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 py-6 sm:px-6 space-y-6">
+    <section class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div class="glass-card rounded-xl p-4">
+        <p class="text-xs font-medium text-slate-400">Peak Output Cut</p>
+        <p class="mt-1 text-2xl font-extrabold text-emerald-400">-97.2%</p>
+        <p class="mt-0.5 text-[11px] text-slate-400">unittest failure filter (35.85x)</p>
+      </div>
+      <div class="glass-card rounded-xl p-4">
+        <p class="text-xs font-medium text-slate-400">Peak Cache Savings</p>
+        <p class="mt-1 text-2xl font-extrabold text-sky-400">-89.0%</p>
+        <p class="mt-0.5 text-[11px] text-slate-400">20-turn stable prefix (9.13x)</p>
+      </div>
+      <div class="glass-card rounded-xl p-4">
+        <p class="text-xs font-medium text-slate-400">MCP Schema Cut</p>
+        <p class="mt-1 text-2xl font-extrabold text-violet-400">-65.3%</p>
+        <p class="mt-0.5 text-[11px] text-slate-400">anyOf-to-string compact</p>
+      </div>
+      <div class="glass-card rounded-xl p-4">
+        <p class="text-xs font-medium text-slate-400">Diagnostic Signal</p>
+        <p class="mt-1 text-2xl font-extrabold text-amber-400">0.0% Loss</p>
+        <p class="mt-0.5 text-[11px] text-slate-400">vs 50.0% loss in naive cut</p>
+      </div>
+    </section>
+
+    <nav class="flex flex-wrap gap-2" aria-label="Simulator views">
+      <button id="tab-explorer" type="button" class="tab-btn tab-active rounded-lg border border-slate-700 px-4 py-2 text-sm font-semibold transition">
+        Benchmark Explorer
+      </button>
+      <button id="tab-diff" type="button" class="tab-btn rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-semibold text-slate-300 hover:border-slate-500 transition">
+        Live unittest Filter Diff
+      </button>
+      <button id="tab-calc" type="button" class="tab-btn rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-semibold text-slate-300 hover:border-slate-500 transition">
+        Prompt-Cache Cost Calculator
+      </button>
+    </nav>
+
+    <section id="panel-explorer" class="space-y-5">
+      <div class="grid gap-5 lg:grid-cols-12">
+        <div class="lg:col-span-5 space-y-3" id="bench-list"></div>
+        <div class="lg:col-span-7 glass-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="detail-badge" class="rounded-full bg-emerald-500/15 border border-emerald-500/40 px-2.5 py-0.5 text-xs font-semibold text-emerald-300"></span>
+              <span id="detail-loss" class="text-xs font-medium text-slate-400"></span>
+            </div>
+            <h2 id="detail-title" class="mt-2 text-xl font-bold text-white"></h2>
+            <p id="detail-desc" class="mt-1.5 text-sm text-slate-300 leading-relaxed"></p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3">
+              <p class="text-[11px] text-slate-400">Primary Cut</p>
+              <p id="detail-cut" class="mt-0.5 text-lg font-extrabold text-emerald-400"></p>
+            </div>
+            <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3">
+              <p class="text-[11px] text-slate-400">Secondary Metric</p>
+              <p id="detail-secondary" class="mt-0.5 text-lg font-extrabold text-sky-400"></p>
+            </div>
+            <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3">
+              <p class="text-[11px] text-slate-400">Scope</p>
+              <p id="detail-scope" class="mt-0.5 text-sm font-bold text-slate-200"></p>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-3.5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Drop-in Fix / Pattern</span>
+              <button id="copy-fix-btn" type="button" class="rounded-md bg-slate-800 px-2.5 py-1 text-xs font-medium text-emerald-300 hover:bg-slate-700 transition">
+                Copy snippet
+              </button>
+            </div>
+            <pre id="detail-code" class="code-box overflow-x-auto text-xs text-emerald-300 leading-relaxed"></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="text-base font-bold text-white">Verified Token / Cost Reduction Across Benchmarks</h3>
+            <p class="text-xs text-slate-400">Automated reproducible sandbox measurements (applies to the targeted tool output or prefix, not total monthly bills)</p>
+          </div>
+        </div>
+        <div class="relative h-72 w-full">
+          <canvas id="benchChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-diff" class="hidden space-y-5">
+      <div class="glass-card rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-white">unittest Failure-Only Output Filter Simulator</h2>
+            <p class="text-xs text-slate-400">120-test suite (118 passing, 2 failing) inside a 12-turn cached debug loop</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="mode-raw" type="button" class="diff-mode-btn rounded-lg border border-rose-500/60 bg-rose-500/20 px-3 py-1.5 text-xs font-semibold text-rose-200 transition">
+              Raw Verbose (~17,000 tok)
+            </button>
+            <button id="mode-filtered" type="button" class="diff-mode-btn rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-300 transition">
+              Failure-Only Filter (-97.2%)
+            </button>
+            <button id="mode-naive" type="button" class="diff-mode-btn rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-300 transition">
+              Naive 1-Line Cut (50% Loss)
+            </button>
+          </div>
+        </div>
+
+        <div class="grid gap-3 sm:grid-cols-3">
+          <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5">
+            <p class="text-xs text-slate-400">Single-Run Output Size</p>
+            <p id="diff-tokens" class="mt-1 text-xl font-extrabold text-rose-400"></p>
+            <div class="mt-2 h-2 w-full rounded-full bg-slate-800 overflow-hidden">
+              <div id="diff-bar" class="h-full rounded-full bg-rose-500 transition-all duration-300" style="width: 100%"></div>
+            </div>
+          </div>
+          <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5">
+            <p class="text-xs text-slate-400">12-Turn Cached Loop Impact</p>
+            <p id="diff-loop" class="mt-1 text-xl font-extrabold text-sky-400"></p>
+            <p id="diff-loop-note" class="mt-1 text-[11px] text-slate-400"></p>
+          </div>
+          <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5">
+            <p class="text-xs text-slate-400">Diagnostic Info Loss</p>
+            <p id="diff-info" class="mt-1 text-xl font-extrabold text-amber-400"></p>
+            <p id="diff-info-note" class="mt-1 text-[11px] text-slate-400"></p>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-slate-950 border border-slate-800 p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span id="diff-terminal-label" class="text-xs font-semibold text-slate-400"></span>
+            <span id="diff-status-pill" class="rounded-full px-2.5 py-0.5 text-[11px] font-semibold"></span>
+          </div>
+          <pre id="diff-terminal" class="code-box max-h-72 overflow-y-auto text-xs leading-relaxed text-slate-200 whitespace-pre-wrap"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-calc" class="hidden space-y-5">
+      <div class="grid gap-5 lg:grid-cols-12">
+        <div class="lg:col-span-5 glass-card rounded-2xl p-5 space-y-4">
+          <div>
+            <h2 class="text-lg font-bold text-white">Cache-Break &amp; Output-Filter Calculator</h2>
+            <p class="text-xs text-slate-400">Model verified late-2026 prompt cache multipliers (0.05x read vs 1.25x–2.5x write)</p>
+          </div>
+
+          <div>
+            <label for="calc-profile" class="block text-xs font-semibold text-slate-300 mb-1.5">Cache Pricing Profile</label>
+            <select id="calc-profile" class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none">
+              <option value="1.25,0.05,3.0">Claude Code 5m TTL (Write 1.25x / Read 0.05x, $3/M base)</option>
+              <option value="2.0,0.05,3.0">Claude Code 1h TTL (Write 2.0x / Read 0.05x, $3/M base)</option>
+              <option value="1.25,0.05,2.5">Codex 30m TTL (Write 1.25x / Read 0.05x, $2.5/M base)</option>
+              <option value="2.5,0.05,2.5">Codex 12h TTL (Write 2.5x / Read 0.05x, $2.5/M base)</option>
+            </select>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <label for="calc-prefix" class="font-medium text-slate-300">Static Prefix Size (CLAUDE.md + MCP tools)</label>
+              <span id="val-prefix" class="font-bold text-emerald-400"></span>
+            </div>
+            <input id="calc-prefix" type="range" min="4000" max="60000" step="2000" value="20000" class="w-full" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <label for="calc-turns" class="font-medium text-slate-300">Turns per Coding Session</label>
+              <span id="val-turns" class="font-bold text-emerald-400"></span>
+            </div>
+            <input id="calc-turns" type="range" min="5" max="40" step="1" value="20" class="w-full" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <label for="calc-sessions" class="font-medium text-slate-300">Sessions per Month (Team or Solo)</label>
+              <span id="val-sessions" class="font-bold text-emerald-400"></span>
+            </div>
+            <input id="calc-sessions" type="range" min="10" max="500" step="10" value="100" class="w-full" />
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 glass-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div class="grid gap-3 sm:grid-cols-3">
+            <div class="rounded-xl bg-slate-950/80 border border-rose-500/30 p-3.5">
+              <p class="text-[11px] text-slate-400">Broken Top-Prefix Cost / Mo</p>
+              <p id="res-broken" class="mt-1 text-xl font-extrabold text-rose-400"></p>
+              <p class="text-[11px] text-slate-500">Cache busted every turn</p>
+            </div>
+            <div class="rounded-xl bg-slate-950/80 border border-emerald-500/30 p-3.5">
+              <p class="text-[11px] text-slate-400">Stable Prefix Cost / Mo</p>
+              <p id="res-stable" class="mt-1 text-xl font-extrabold text-emerald-400"></p>
+              <p class="text-[11px] text-slate-500">1 write + N-1 cache reads</p>
+            </div>
+            <div class="rounded-xl bg-slate-950/80 border border-sky-500/30 p-3.5">
+              <p class="text-[11px] text-slate-400">Monthly Prefix Savings</p>
+              <p id="res-savings" class="mt-1 text-xl font-extrabold text-sky-400"></p>
+              <p id="res-mult" class="text-[11px] text-sky-300 font-semibold"></p>
+            </div>
+          </div>
+
+          <div class="relative h-64 w-full">
+            <canvas id="calcChart"></canvas>
+          </div>
+
+          <p class="text-[11px] text-slate-400">
+            Note: Illustrative prefix-only model using documented 0.05x cache read and 1.25x–2.5x cache write multipliers. Actual bills also include dynamic user turns and output tokens.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const BENCHMARKS = [
+      {
+        id: 'b4',
+        badge: 'Test Runner Filter',
+        title: 'unittest Failure-Only Output Filter',
+        cut: '-97.2%',
+        cutNum: 97.2,
+        secondary: '35.85x smaller',
+        scope: '120-test suite + 12-turn loop',
+        loss: '0.0% info loss (vs 50.0% naive)',
+        desc: 'Strips passing test noise while preserving full tracebacks, assertion lines, and summary counts. Cuts 12-turn cached debug loop cost by 79.5% (4.88x cheaper) without losing failure context.',
+        code: `python3 -m unittest discover -v 2>&1 | python3 filter_failures.py\n# Result: 120 tests -> 2 full tracebacks preserved\n# Single run: -97.2% tokens (35.85x smaller) | 0.0% info loss`
+      },
+      {
+        id: 'b3',
+        badge: 'Prompt Caching',
+        title: 'Prompt-Cache Prefix Ordering Traps',
+        cut: '-89.0%',
+        cutNum: 89.0,
+        secondary: '9.13x cheaper',
+        scope: '20-turn agent trace',
+        loss: '0.0% info loss',
+        desc: 'Moving dynamic timestamps, git SHAs, or session IDs out of the top of CLAUDE.md / AGENTS.md / GEMINI.md prevents 20x–40x cache-busting penalties on every turn (-53.7% vs volatile mid-prefix).',
+        code: `# BAD: Putting $(date) or git rev-parse at top of CLAUDE.md\n# GOOD: Keep static rules + tool schemas first; pass dynamic state in latest user turn\n# Effective 20-turn input cost: -89.0% (9.13x cheaper)`
+      },
+      {
+        id: 'b2',
+        badge: 'MCP Schema',
+        title: 'MCP Schema anyOf-to-String Collapse',
+        cut: '-65.3%',
+        cutNum: 65.3,
+        secondary: '-43.9% pretty JSON',
+        scope: 'MCP tool catalog payload',
+        loss: 'Preserves type contract',
+        desc: 'Collapsing redundant nullable anyOf JSON Schema blocks inside MCP tool definitions removes repetitive boilerplate injected into every agent system prompt.',
+        code: `# Before: {"anyOf": [{"type": "string"}, {"type": "null"}]}\n# After:  {"type": "string", "nullable": true}\n# Compact schema reduction: -65.3% | Pretty JSON: -43.9%`
+      },
+      {
+        id: 'b1',
+        badge: 'Git Context',
+        title: 'Compact Git Diff Excluding Lockfiles',
+        cut: '-50.4%',
+        cutNum: 50.4,
+        secondary: 'Zero lockfile noise',
+        scope: 'Tool diff output',
+        loss: '0.0% code diff loss',
+        desc: 'Reducing diff context lines from -U3 to -U1 and excluding auto-generated package-lock.json cuts half of tool-output tokens while keeping every changed source line intact.',
+        code: `git diff -U1 -- . ':!package-lock.json'\n# Single command drop-in for Claude Code, Codex, and Antigravity\n# Measured tool output cut: -50.4%`
+      }
+    ];
+
+    const DIFF_MODES = {
+      raw: {
+        label: 'Raw Verbose unittest Output (120 tests)',
+        pill: '17,000+ est. tokens — High Noise',
+        pillClass: 'bg-rose-500/20 text-rose-300 border border-rose-500/40',
+        tokens: '~17,000 tok',
+        barWidth: '100%',
+        barColor: 'bg-rose-500',
+        loop: 'Baseline (1.00x)',
+        loopNote: 'Passing lines re-ingested on every debug turn',
+        info: '0.0% Loss',
+        infoNote: 'Full signal, buried in 97% passing noise',
+        terminal: `test_auth_token_refresh (tests.test_auth.AuthSuite) ... ok\ntest_auth_empty_header (tests.test_auth.AuthSuite) ... ok\ntest_cache_key_stability (tests.test_cache.CacheSuite) ... ok\n... [115 more passing test lines + verbose setup logs] ...\ntest_billing_proration (tests.test_billing.BillingSuite) ... FAIL\ntest_retry_backoff_cap (tests.test_net.RetrySuite) ... ERROR\n======================================================================\nFAIL: test_billing_proration (tests.test_billing.BillingSuite)\nTraceback (most recent call last):\n  File "tests/test_billing.py", line 84, in test_billing_proration\n    self.assertEqual(charge_cents, 1250)\nAssertionError: 1249 != 1250\n======================================================================\nERROR: test_retry_backoff_cap (tests.test_net.RetrySuite)\nTraceback (most recent call last):\n  File "tests/test_net.py", line 41, in test_retry_backoff_cap\n    delay = compute_backoff(attempt=9, cap=None)\nTypeError: '<' not supported between instances of 'int' and 'NoneType'\n----------------------------------------------------------------------\nRan 120 tests in 0.418s — FAILED (failures=1, errors=1)`
+      },
+      filtered: {
+        label: 'Failure-Only Filtered Output (Benchmark 004)',
+        pill: '-97.2% Tokens (35.85x Smaller)',
+        pillClass: 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40',
+        tokens: '~475 tok',
+        barWidth: '4%',
+        barColor: 'bg-emerald-500',
+        loop: '-79.5% Cost (4.88x)',
+        loopNote: 'Verified across 12-turn cached debug loop',
+        info: '0.0% Loss',
+        infoNote: 'Both tracebacks, file lines & summary intact',
+        terminal: `SUMMARY: Ran 120 tests | Passed: 118 | Failures: 1 | Errors: 1\n\n[FAIL] tests/test_billing.py:84 :: test_billing_proration\n  self.assertEqual(charge_cents, 1250)\n  AssertionError: 1249 != 1250\n\n[ERROR] tests/test_net.py:41 :: test_retry_backoff_cap\n  delay = compute_backoff(attempt=9, cap=None)\n  TypeError: '<' not supported between instances of 'int' and 'NoneType'`
+      },
+      naive: {
+        label: 'Naive 1-Line Truncation (head/grep FAIL)',
+        pill: '50.0% Diagnostic Signal Lost',
+        pillClass: 'bg-amber-500/20 text-amber-300 border border-amber-500/40',
+        tokens: '~120 tok',
+        barWidth: '2%',
+        barColor: 'bg-amber-500',
+        loop: 'Extra Retry Turns',
+        loopNote: 'Agent forced to re-run tests to find missing stack traces',
+        info: '50.0% Loss',
+        infoNote: 'Drops line numbers, root cause & ERROR block',
+        terminal: `FAIL: test_billing_proration (tests.test_billing.BillingSuite)\nFAILED (failures=1, errors=1)\n# Missing: file line numbers, assertion values (1249 != 1250),\n# and the entire TypeError traceback for test_retry_backoff_cap!`
+      }
+    };
+
+    let selectedBenchId = 'b4';
+    let benchChart = null;
+    let calcChart = null;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+
+    function renderBenchList() {
+      const container = document.getElementById('bench-list');
+      container.innerHTML = '';
+      BENCHMARKS.forEach((b) => {
+        const active = b.id === selectedBenchId;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `w-full text-left rounded-xl p-3.5 border transition ${
+          active
+            ? 'bg-emerald-500/10 border-emerald-500/70 shadow-lg shadow-emerald-950/30'
+            : 'glass-card hover:border-slate-500'
+        }`;
+        btn.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-semibold uppercase tracking-wider ${active ? 'text-emerald-300' : 'text-slate-400'}">${b.badge}</span>
+            <span class="text-sm font-extrabold text-emerald-400">${b.cut}</span>
+          </div>
+          <p class="mt-1 text-sm font-bold text-white">${b.title}</p>
+          <p class="mt-0.5 text-xs text-slate-400">${b.scope}</p>
+        `;
+        btn.addEventListener('click', () => {
+          selectedBenchId = b.id;
+          renderBenchList();
+          renderBenchDetail();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderBenchDetail() {
+      const b = BENCHMARKS.find((x) => x.id === selectedBenchId) || BENCHMARKS[0];
+      document.getElementById('detail-badge').textContent = b.badge;
+      document.getElementById('detail-loss').textContent = b.loss;
+      document.getElementById('detail-title').textContent = b.title;
+      document.getElementById('detail-desc').textContent = b.desc;
+      document.getElementById('detail-cut').textContent = b.cut;
+      document.getElementById('detail-secondary').textContent = b.secondary;
+      document.getElementById('detail-scope').textContent = b.scope;
+      document.getElementById('detail-code').textContent = b.code;
+    }
+
+    function initBenchChart() {
+      const ctx = document.getElementById('benchChart').getContext('2d');
+      benchChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: BENCHMARKS.map((b) => b.title),
+          datasets: [{
+            label: 'Measured Token / Cost Reduction (%)',
+            data: BENCHMARKS.map((b) => b.cutNum),
+            backgroundColor: ['#10b981', '#38bdf8', '#8b5cf6', '#f59e0b'],
+            borderRadius: 8,
+            maxBarThickness: 54
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => ` -${ctx.parsed.y}% reduction`
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 100,
+              grid: { color: 'rgba(148, 163, 184, 0.12)' },
+              ticks: { color: '#94a3b8', callback: (v) => v + '%' }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { color: '#cbd5e1', font: { size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    function setDiffMode(modeKey) {
+      const m = DIFF_MODES[modeKey];
+      document.getElementById('diff-tokens').textContent = m.tokens;
+      const bar = document.getElementById('diff-bar');
+      bar.style.width = m.barWidth;
+      bar.className = `h-full rounded-full transition-all duration-300 ${m.barColor}`;
+      document.getElementById('diff-loop').textContent = m.loop;
+      document.getElementById('diff-loop-note').textContent = m.loopNote;
+      document.getElementById('diff-info').textContent = m.info;
+      document.getElementById('diff-info-note').textContent = m.infoNote;
+      document.getElementById('diff-terminal-label').textContent = m.label;
+      const pill = document.getElementById('diff-status-pill');
+      pill.textContent = m.pill;
+      pill.className = `rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${m.pillClass}`;
+      document.getElementById('diff-terminal').textContent = m.terminal;
+
+      const styles = {
+        raw: 'border-rose-500/60 bg-rose-500/20 text-rose-200',
+        filtered: 'border-emerald-500/60 bg-emerald-500/20 text-emerald-200',
+        naive: 'border-amber-500/60 bg-amber-500/20 text-amber-200'
+      };
+      ['raw', 'filtered', 'naive'].forEach((k) => {
+        const btn = document.getElementById('mode-' + k);
+        btn.className = `diff-mode-btn rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
+          k === modeKey ? styles[k] : 'border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-500'
+        }`;
+      });
+    }
+
+    function updateCalculator() {
+      const [writeMult, readMult, basePrice] = document.getElementById('calc-profile').value.split(',').map(Number);
+      const prefix = Number(document.getElementById('calc-prefix').value);
+      const turns = Number(document.getElementById('calc-turns').value);
+      const sessions = Number(document.getElementById('calc-sessions').value);
+
+      document.getElementById('val-prefix').textContent = prefix.toLocaleString() + ' tok';
+      document.getElementById('val-turns').textContent = turns + ' turns';
+      document.getElementById('val-sessions').textContent = sessions + ' / mo';
+
+      const brokenPerSession = (prefix / 1e6) * basePrice * writeMult * turns;
+      const stablePerSession = (prefix / 1e6) * basePrice * (writeMult + readMult * Math.max(0, turns - 1));
+
+      const brokenMo = brokenPerSession * sessions;
+      const stableMo = stablePerSession * sessions;
+      const savingsMo = Math.max(0, brokenMo - stableMo);
+      const mult = stableMo > 0 ? brokenMo / stableMo : 1;
+      const pct = brokenMo > 0 ? ((savingsMo / brokenMo) * 100) : 0;
+
+      document.getElementById('res-broken').textContent = '$' + brokenMo.toFixed(2);
+      document.getElementById('res-stable').textContent = '$' + stableMo.toFixed(2);
+      document.getElementById('res-savings').textContent = '$' + savingsMo.toFixed(2);
+      document.getElementById('res-mult').textContent = `-${pct.toFixed(1)}% (${mult.toFixed(2)}x cheaper)`;
+
+      if (!calcChart) {
+        const ctx = document.getElementById('calcChart').getContext('2d');
+        calcChart = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: ['Broken Top Prefix (Cache Busted)', 'Stable Prefix (Cached Reads)'],
+            datasets: [{
+              label: 'Monthly Prefix Cost ($)',
+              data: [Number(brokenMo.toFixed(2)), Number(stableMo.toFixed(2))],
+              backgroundColor: ['#f43f5e', '#10b981'],
+              borderRadius: 8,
+              maxBarThickness: 72
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: {
+                beginAtZero: true,
+                grid: { color: 'rgba(148, 163, 184, 0.12)' },
+                ticks: { color: '#94a3b8', callback: (v) => '$' + v }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { color: '#cbd5e1', font: { size: 11 } }
+              }
+            }
+          }
+        });
+      } else {
+        calcChart.data.datasets[0].data = [Number(brokenMo.toFixed(2)), Number(stableMo.toFixed(2))];
+        calcChart.update();
+      }
+    }
+
+    function switchTab(activeId) {
+      const map = {
+        'tab-explorer': 'panel-explorer',
+        'tab-diff': 'panel-diff',
+        'tab-calc': 'panel-calc'
+      };
+      Object.entries(map).forEach(([tabId, panelId]) => {
+        const tab = document.getElementById(tabId);
+        const panel = document.getElementById(panelId);
+        const isActive = tabId === activeId;
+        panel.classList.toggle('hidden', !isActive);
+        if (isActive) {
+          tab.className = 'tab-btn tab-active rounded-lg border px-4 py-2 text-sm font-semibold transition';
+        } else {
+          tab.className = 'tab-btn rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-semibold text-slate-300 hover:border-slate-500 transition';
+        }
+      });
+      if (activeId === 'tab-calc') {
+        updateCalculator();
+      }
+    }
+
+    document.getElementById('tab-explorer').addEventListener('click', () => switchTab('tab-explorer'));
+    document.getElementById('tab-diff').addEventListener('click', () => switchTab('tab-diff'));
+    document.getElementById('tab-calc').addEventListener('click', () => switchTab('tab-calc'));
+
+    document.getElementById('mode-raw').addEventListener('click', () => setDiffMode('raw'));
+    document.getElementById('mode-filtered').addEventListener('click', () => setDiffMode('filtered'));
+    document.getElementById('mode-naive').addEventListener('click', () => setDiffMode('naive'));
+
+    ['calc-profile', 'calc-prefix', 'calc-turns', 'calc-sessions'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', updateCalculator);
+    });
+
+    document.getElementById('copy-fix-btn').addEventListener('click', () => {
+      const text = document.getElementById('detail-code').textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Snippet copied to clipboard')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Snippet copied to clipboard');
+      } catch (e) {
+        showToast('Select and copy manually');
+      }
+      document.body.removeChild(ta);
+    }
+
+    renderBenchList();
+    renderBenchDetail();
+    initBenchChart();
+    setDiffMode('filtered');
+    updateCalculator();
+  </script>
+</body>
+</html>
