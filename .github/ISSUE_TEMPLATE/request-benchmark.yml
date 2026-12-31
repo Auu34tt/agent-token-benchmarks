@@ -1,0 +1,41 @@
+name: Request a benchmark
+description: Propose a reproducible token or context benchmark for an AI coding agent or MCP server.
+title: "[Benchmark request]: "
+body:
+  - type: input
+    id: agent
+    attributes:
+      label: AI coding agent or MCP server
+      description: Name the product and, if relevant, the version or model.
+      placeholder: OpenCode, Claude Code, Codex, or an MCP server
+    validations:
+      required: true
+  - type: textarea
+    id: workload
+    attributes:
+      label: Workload to measure
+      description: Describe a realistic, repeatable task and the baseline behavior.
+      placeholder: Include representative prompts, tool schemas, or command output where possible.
+    validations:
+      required: true
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Optimization and expected benefit
+      description: What change should be compared, and what token or context overhead might it reduce?
+    validations:
+      required: true
+  - type: textarea
+    id: integrity
+    attributes:
+      label: Information that must be preserved
+      description: List errors, source locations, schema constraints, or other diagnostics that a valid optimization must retain.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: References or sample data
+      description: Link public documentation or provide non-sensitive sample inputs. Do not include credentials or private data.
+    validations:
+      required: false
