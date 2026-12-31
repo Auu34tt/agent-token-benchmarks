@@ -1,0 +1,64 @@
+{
+  "benchmark": "lazy-vs-eager-mcp-tool-search",
+  "label": "Automated reproducible benchmark",
+  "scope_note": "Savings apply strictly to MCP tool-catalog prefix overhead and 15-turn cached input cost units (0.05x read / 1.25x write), not total monthly billing across all workloads.",
+  "catalog_size": 60,
+  "single_turn_payload": {
+    "eager_60_tools": {
+      "utf8_bytes": 48852,
+      "chars": 48852,
+      "lines": 1,
+      "est_tokens": 12213
+    },
+    "dynamic_rag_top6": {
+      "utf8_bytes": 4923,
+      "chars": 4923,
+      "lines": 1,
+      "est_tokens": 1231
+    },
+    "deferred_tool_search_index": {
+      "utf8_bytes": 1791,
+      "chars": 1791,
+      "lines": 61,
+      "est_tokens": 448
+    },
+    "prefix_token_reduction_vs_eager_pct": 96.3
+  },
+  "session_15_turns": {
+    "eager_60": {
+      "strategy": "eager_60",
+      "turns": 15,
+      "cache_writes_or_busts": 1,
+      "raw_input_tokens_15t": 313695,
+      "effective_cost_units_15t": 46240.4,
+      "lazy_loaded_schema_tokens": 0
+    },
+    "dynamic_rag_top6": {
+      "strategy": "dynamic_rag_top6",
+      "turns": 15,
+      "cache_writes_or_busts": 4,
+      "raw_input_tokens_15t": 148965,
+      "effective_cost_units_15t": 58237.1,
+      "lazy_loaded_schema_tokens": 0
+    },
+    "deferred_tool_search": {
+      "strategy": "deferred_tool_search",
+      "turns": 15,
+      "cache_writes_or_busts": 1,
+      "raw_input_tokens_15t": 147700,
+      "effective_cost_units_15t": 25057.4,
+      "lazy_loaded_schema_tokens": 1029
+    },
+    "deferred_vs_eager_cost_reduction_pct": 45.8,
+    "deferred_vs_rag_cost_reduction_pct": 57.0,
+    "rag_cache_bust_penalty_vs_eager_pct": 25.9
+  },
+  "info_loss_and_edge_cases": {
+    "needed_tools_count": 5,
+    "schemas_recovered_exact_match": 5,
+    "info_loss_pct_on_used_tools": 0.0,
+    "edge_case_ambiguous_query": "list",
+    "edge_case_matching_tools": 21,
+    "edge_case_mitigation": "Cap tool_search limit=5 and prefix queries with server slug (e.g., 'github list') to prevent ambiguous overflow."
+  }
+}
