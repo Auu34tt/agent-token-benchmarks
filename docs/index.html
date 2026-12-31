@@ -4,6 +4,43 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Agent Token Benchmarks — Interactive Simulator</title>
+  <meta name="description" content="Explore reproducible benchmarks for reducing AI coding agent token usage, API costs, context-window bloat, and tool-output noise. Compare prompt caching, MCP schemas, and test output filters." />
+  <meta name="keywords" content="AI coding agent benchmarks, token optimization, MCP tool schema tokens, prompt caching, context window, Claude Code, OpenAI Codex, Google Antigravity, OpenCode" />
+  <meta name="author" content="Agent Token Benchmarks" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#0b1120" />
+  <link rel="canonical" href="https://auu34tt.github.io/agent-token-benchmarks/docs/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Agent Token Benchmarks" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Agent Token Benchmarks — Interactive Simulator" />
+  <meta property="og:description" content="Explore reproducible benchmarks for reducing AI coding agent token usage, API costs, context-window bloat, and tool-output noise." />
+  <meta property="og:url" content="https://auu34tt.github.io/agent-token-benchmarks/docs/" />
+  <meta property="og:image" content="https://auu34tt.github.io/agent-token-benchmarks/benchmarks/004_unittest_failure_only_filter/cover.svg" />
+  <meta property="og:image:alt" content="Agent Token Benchmarks: measured 97.2% test output reduction with zero diagnostic information loss." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Agent Token Benchmarks — Interactive Simulator" />
+  <meta name="twitter:description" content="Explore reproducible measurements for token savings in coding agent prompts, MCP schemas, and test output." />
+  <meta name="twitter:image" content="https://auu34tt.github.io/agent-token-benchmarks/benchmarks/004_unittest_failure_only_filter/cover.svg" />
+  <meta name="twitter:image:alt" content="Measured 97.2% test output reduction with zero diagnostic information loss." />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Agent Token Benchmarks",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "url": "https://auu34tt.github.io/agent-token-benchmarks/",
+      "description": "An interactive simulator and reproducible benchmark suite for measuring token, context, prompt-cache, MCP schema, and coding-agent tool-output overhead.",
+      "softwareVersion": "1.0",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "sameAs": "https://github.com/Auu34tt/agent-token-benchmarks"
+    }
+  </script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
@@ -104,7 +141,7 @@
             <p id="detail-desc" class="mt-1.5 text-sm text-slate-300 leading-relaxed"></p>
           </div>
 
-          <div class="grid grid-cols-3 gap-2.5">
+          <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
             <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3">
               <p class="text-[11px] text-slate-400">Primary Cut</p>
               <p id="detail-cut" class="mt-0.5 text-lg font-extrabold text-emerald-400"></p>
@@ -254,6 +291,13 @@
               <p id="res-savings" class="mt-1 text-xl font-extrabold text-sky-400"></p>
               <p id="res-mult" class="text-[11px] text-sky-300 font-semibold"></p>
             </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <p class="max-w-2xl text-[11px] text-slate-400">Share this illustrative prefix-only estimate; actual costs also depend on dynamic input and output tokens.</p>
+            <button id="copy-summary-btn" type="button" class="rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-200 hover:bg-emerald-500/20 transition">
+              Copy Markdown Summary
+            </button>
           </div>
 
           <div class="relative h-64 w-full">
@@ -589,14 +633,46 @@
       }
     });
 
+    document.getElementById('copy-summary-btn').addEventListener('click', () => {
+      const profile = document.getElementById('calc-profile').selectedOptions[0].textContent.trim();
+      const prefix = document.getElementById('calc-prefix').value;
+      const turns = document.getElementById('calc-turns').value;
+      const sessions = document.getElementById('calc-sessions').value;
+      const broken = document.getElementById('res-broken').textContent;
+      const stable = document.getElementById('res-stable').textContent;
+      const savings = document.getElementById('res-savings').textContent;
+      const reduction = document.getElementById('res-mult').textContent;
+      const summary = [
+        '### Prompt-cache prefix estimate',
+        '',
+        `- **Profile:** ${profile}`,
+        `- **Static prefix:** ${Number(prefix).toLocaleString()} tokens`,
+        `- **Session model:** ${turns} turns × ${Number(sessions).toLocaleString()} sessions/month`,
+        `- **Cache-busted estimate:** ${broken}/month`,
+        `- **Stable-prefix estimate:** ${stable}/month`,
+        `- **Estimated difference:** ${savings}/month (${reduction})`,
+        '',
+        '> Illustrative prefix-only model, not a bill estimate. Actual usage includes dynamic input and output tokens.',
+        '',
+        '[Explore the simulator](https://auu34tt.github.io/agent-token-benchmarks/)'
+      ].join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(summary)
+          .then(() => showToast('Markdown summary copied'))
+          .catch(() => fallbackCopy(summary));
+      } else {
+        fallbackCopy(summary);
+      }
+    });
+
     function fallbackCopy(text) {
       const ta = document.createElement('textarea');
       ta.value = text;
       document.body.appendChild(ta);
       ta.select();
       try {
-        document.execCommand('copy');
-        showToast('Snippet copied to clipboard');
+        const copied = document.execCommand('copy');
+        showToast(copied ? 'Copied to clipboard' : 'Select and copy manually');
       } catch (e) {
         showToast('Select and copy manually');
       }
