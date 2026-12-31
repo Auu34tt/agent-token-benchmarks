@@ -1,0 +1,131 @@
+{
+  "benchmark": "serialization-format-matrix-toon-vs-json-yaml-tsv-markdown",
+  "label": "Automated reproducible benchmark",
+  "scope_note": "Savings apply strictly to structured MCP tool-output serialization payloads (est_tokens = ceil(chars / 4) reported alongside exact UTF-8 bytes, characters, and lines), not total monthly API billing across all workloads.",
+  "workloads": {
+    "uniform_flat_60_rows": {
+      "json_pretty": {
+        "utf8_bytes": 9762,
+        "chars": 9762,
+        "lines": 542,
+        "est_tokens": 2441
+      },
+      "json_compact": {
+        "utf8_bytes": 6881,
+        "chars": 6881,
+        "lines": 1,
+        "est_tokens": 1721
+      },
+      "yaml": {
+        "utf8_bytes": 6819,
+        "chars": 6819,
+        "lines": 420,
+        "est_tokens": 1705
+      },
+      "markdown_table": {
+        "utf8_bytes": 3983,
+        "chars": 3983,
+        "lines": 62,
+        "est_tokens": 996
+      },
+      "toon": {
+        "utf8_bytes": 3097,
+        "chars": 3097,
+        "lines": 61,
+        "est_tokens": 775
+      },
+      "tsv_strict": {
+        "utf8_bytes": 2963,
+        "chars": 2963,
+        "lines": 61,
+        "est_tokens": 741
+      },
+      "vs_json_pretty_pct": {
+        "json_pretty": 0.0,
+        "json_compact": -29.5,
+        "yaml": -30.2,
+        "markdown_table": -59.2,
+        "toon": -68.3,
+        "tsv_strict": -69.6
+      },
+      "toon_vs_json_compact_pct": -55.0
+    },
+    "nested_irregular_18_configs": {
+      "json_pretty": {
+        "utf8_bytes": 6611,
+        "chars": 6611,
+        "lines": 404,
+        "est_tokens": 1653
+      },
+      "json_compact": {
+        "utf8_bytes": 3766,
+        "chars": 3766,
+        "lines": 1,
+        "est_tokens": 942
+      },
+      "yaml": {
+        "utf8_bytes": 4178,
+        "chars": 4178,
+        "lines": 264,
+        "est_tokens": 1045
+      },
+      "toon": {
+        "utf8_bytes": 4719,
+        "chars": 4719,
+        "lines": 265,
+        "est_tokens": 1180
+      },
+      "vs_json_pretty_pct": {
+        "json_pretty": 0.0,
+        "json_compact": -43.0,
+        "yaml": -36.8,
+        "toon": -28.6
+      },
+      "toon_vs_json_compact_pct": 25.3
+    }
+  },
+  "adversarial_fuzz_audit": {
+    "total_cases": 12,
+    "json_compact": {
+      "recovered": 12,
+      "info_loss_pct": 0.0,
+      "failures": []
+    },
+    "toon_quoted": {
+      "recovered": 12,
+      "info_loss_pct": 0.0,
+      "failures": []
+    },
+    "naive_tsv": {
+      "recovered": 2,
+      "info_loss_pct": 83.3,
+      "failures": [
+        "row 2 (tab_in_cmd): column shift (7 != 5)",
+        "row 4 (newline_trace): column shift (3 != 5)",
+        "row 5 (quotes_nested): column shift (3 != 5)",
+        "row 6 (literal_null_str): corrupted or type-ambiguous",
+        "row 7 (actual_none): corrupted or type-ambiguous",
+        "row 8 (literal_bool_str): corrupted or type-ambiguous",
+        "row 9 (colon_url): mismatch",
+        "row 10 (leading_space): mismatch",
+        "row 11 (empty_string): corrupted or type-ambiguous",
+        "row 12 (numeric_string): corrupted or type-ambiguous"
+      ]
+    },
+    "markdown_table": {
+      "recovered": 3,
+      "info_loss_pct": 75.0,
+      "failures": [
+        "row 3 (pipe_in_regex): pipe/newline broke columns (7 != 5)",
+        "row 4 (newline_trace): pipe/newline broke columns (3 != 5)",
+        "row 5 (quotes_nested): pipe/newline broke columns (3 != 5)",
+        "row 6 (literal_null_str): pipe/whitespace/type corruption",
+        "row 7 (actual_none): pipe/whitespace/type corruption",
+        "row 8 (literal_bool_str): pipe/whitespace/type corruption",
+        "row 10 (leading_space): pipe/whitespace/type corruption",
+        "row 11 (empty_string): pipe/whitespace/type corruption",
+        "row 12 (numeric_string): pipe/whitespace/type corruption"
+      ]
+    }
+  }
+}
