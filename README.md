@@ -1,12 +1,36 @@
 # Agent Token Benchmarks
 
-Reproducible, automated sandbox benchmarks for reducing token usage and context-window bloat in AI coding agents: **Claude Code**, **OpenAI Codex**, **Google Antigravity**, **Grok Build (formerly Cursor)**, **OpenCode**, **GitHub Copilot**, and **MCP**.
+[![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
+[![Live Simulator](https://img.shields.io/badge/Simulator-Live%20Interactive-06b6d4.svg)](https://auu34tt.github.io/agent-token-benchmarks/)
+[![Zero Dependencies](https://img.shields.io/badge/Dependencies-stdlib%20only-22c55e.svg)](run_bench.py)
 
-**Telegram Channel (Daily visual benchmarks, quizzes & token-saving tips):** [t.me/AgentTokenBench](https://t.me/AgentTokenBench)
+Reproducible, zero-dependency sandbox benchmarks for cutting token waste, prompt-cache misses, and MCP tool-schema overhead across late-2026 AI coding agents: **Claude Code**, **OpenAI Codex**, **Google Antigravity**, **Grok Build (formerly Cursor)**, **OpenCode**, **GitHub Copilot**, and **MCP**.
 
-## Methodology & Ground Rules
+**Interactive Simulator:** [Open the live Prompt Cache & Token Cost Simulator](https://auu34tt.github.io/agent-token-benchmarks/)
 
-- **Automated reproducible tests:** Every benchmark runs inside an isolated, token-free Linux sandbox with a runnable script committed here.
+## Quick Start (30 seconds)
+
+```bash
+git clone https://github.com/Auu34tt/agent-token-benchmarks.git
+cd agent-token-benchmarks
+python3 run_bench.py --list
+python3 run_bench.py --all --format markdown
+```
+
+## How Every Benchmark Is Measured
+
+```mermaid
+flowchart LR
+    A["Identical Repo / Trace Input"] --> B["Baseline Agent Payload"]
+    A --> C["Optimized Filter / Prefix Order"]
+    B --> D["Exact Bytes, Lines & Est. Tokens"]
+    C --> D
+    D --> E["Information-Loss Check (Errors & Diffs)"]
+    E --> F["Committed results.json + chart.svg"]
+```
+
+- **Automated reproducible tests:** Every benchmark runs inside an isolated, token-free Linux sandbox with a runnable stdlib-only Python script committed here.
 - **Same input, before vs. after:** We measure exact lines, UTF-8 bytes/characters, and estimated tokens (`ceil(chars / 4)` unless an exact offline tokenizer is stated) on identical inputs.
 - **Measured scope only:** Reducing one command's tool output by 50% does **not** mean 50% off your monthly API bill. We only claim what was actually measured.
 - **Information-loss checks:** Every test explicitly checks whether compression or filtering drops errors, stack traces, or critical code context.
@@ -33,15 +57,8 @@ Long-form reproducible benchmark analyses and optimization guides are published 
 - `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` Bloat & Config-Smell Static Linter
 - `git status` & `git log` Compact Summary Filter
 
-## Run Any Benchmark Locally
+## License & Visual Mirror
 
-```bash
-python3 benchmarks/001_git_diff_context/bench.py
-python3 benchmarks/002_mcp_schema_collapse/bench.py
-python3 benchmarks/003_prompt_cache_prefix_traps/bench.py
-python3 benchmarks/004_unittest_failure_only_filter/bench.py
-```
-
----
+Released under the [MIT License](LICENSE). Daily visual benchmarks and engineering quizzes from this series are mirrored on Telegram ([t.me/AgentTokenBench](https://t.me/AgentTokenBench)).
 
 *Legacy pre-pivot tool notes (unbenchmarked) were moved to [`archive/legacy_posts_2026-12-27.md`](archive/legacy_posts_2026-12-27.md).*
