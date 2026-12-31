@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" width="1000" height="420">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="55%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#091C1B"/>
+    </linearGradient>
+    <linearGradient id="em" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="rd" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#EF4444"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="420" fill="url(#bg)"/>
+  <g opacity="0.12" stroke="#38BDF8" stroke-width="1">
+    <line x1="0" y1="84" x2="1000" y2="84"/>
+    <line x1="0" y1="168" x2="1000" y2="168"/>
+    <line x1="0" y1="252" x2="1000" y2="252"/>
+    <line x1="0" y1="336" x2="1000" y2="336"/>
+    <line x1="200" y1="0" x2="200" y2="420"/>
+    <line x1="400" y1="0" x2="400" y2="420"/>
+    <line x1="600" y1="0" x2="600" y2="420"/>
+    <line x1="800" y1="0" x2="800" y2="420"/>
+  </g>
+  <rect x="44" y="38" width="290" height="32" rx="16" fill="#064E3B" stroke="#10B981" stroke-width="1"/>
+  <text x="64" y="59" fill="#A7F3D0" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="0.8">AUTOMATED REPRODUCIBLE BENCHMARK</text>
+  <text x="44" y="132" fill="#F8FAFC" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="40" font-weight="800">TOON vs. JSON vs. YAML vs. TSV</text>
+  <text x="44" y="176" fill="#94A3B8" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" font-weight="500">When TOON Cuts MCP Tokens by 68.3% — and When It Costs +25.3% More</text>
+  <rect x="44" y="218" width="286" height="126" rx="14" fill="#111827" stroke="#10B981" stroke-width="1.5"/>
+  <text x="64" y="250" fill="#6EE7B7" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700">UNIFORM FLAT TABLES</text>
+  <text x="64" y="294" fill="#F8FAFC" font-family="monospace" font-size="34" font-weight="800">-68.3%</text>
+  <text x="64" y="324" fill="#94A3B8" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13">TOON vs. JSON-Pretty (0% loss)</text>
+  <rect x="356" y="218" width="286" height="126" rx="14" fill="#111827" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="376" y="250" fill="#FCA5A5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700">NESTED IRREGULAR TREES</text>
+  <text x="376" y="294" fill="#F8FAFC" font-family="monospace" font-size="34" font-weight="800">+25.3%</text>
+  <text x="376" y="324" fill="#94A3B8" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13">TOON worse than JSON-Compact</text>
+  <rect x="668" y="218" width="288" height="126" rx="14" fill="#111827" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="688" y="250" fill="#FDE68A" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700">DELIMITER FUZZ AUDIT</text>
+  <text x="688" y="294" fill="#F8FAFC" font-family="monospace" font-size="34" font-weight="800">83.3%</text>
+  <text x="688" y="324" fill="#94A3B8" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13">Info-loss in naive TSV (75% MD)</text>
+  <rect x="44" y="372" width="912" height="4" rx="2" fill="url(#em)"/>
+  <text x="44" y="402" fill="#64748B" font-family="monospace" font-size="13">Agent Token Benchmarks • Claude Code • OpenAI Codex • Google Antigravity • MCP</text>
+</svg>
