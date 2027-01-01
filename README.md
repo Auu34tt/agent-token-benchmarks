@@ -41,6 +41,7 @@ Zero-dependency Python 3.11+ utilities ready for local dev, pre-commit hooks, an
 
 | Tool | Purpose | One-Line Command | Guide & PDF Cheat Sheet |
 | :--- | :--- | :--- | :--- |
+| [`tools/mcp_schema_slim.py`](tools/mcp_schema_slim.py) | MCP `tools/list` schema slimmer, deterministic Prompt-Cache order auditor (`CACHE-01`) & 0%-loss contract verifier (`-66.9%` compact / `-45.6%` pretty on 24-tool Pydantic/FastMCP demo) | `python3 tools/mcp_schema_slim.py --demo --audit --verify` | [Full CI Guide](guides/mcp-schema-slimmer.md) · [1-Page PDF Cheat Sheet](cheatsheets/mcp-schema-slim-cheatsheet.pdf) |
 | [`tools/agent_rule_lint.py`](tools/agent_rule_lint.py) | 7-smell static linter & token-budget auditor for `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.claude/rules/*.md` & `.agents/rules/*.md` (catches volatile cache-busters, eager `@imports`, 24KB truncation, 200-line cap & conflicts) | `python3 tools/agent_rule_lint.py . --strict` | [Full CI Guide](guides/agent-rule-linter.md) · [1-Page PDF Cheat Sheet](cheatsheets/agent-rule-linter-cheatsheet.pdf) |
 
 ## Published Benchmarks
