@@ -1,0 +1,409 @@
+%PDF-1.4
+%AAAA ReportLab Generated PDF document http://www.reportlab.com
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R /F3 4 0 R /F4 5 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/BaseFont /Courier /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+>>
+endobj
+5 0 obj
+<<
+/BaseFont /Courier-Bold /Encoding /WinAnsiEncoding /Name /F4 /Subtype /Type1 /Type /Font
+>>
+endobj
+6 0 obj
+<<
+/Contents 10 0 R /MediaBox [ 0 0 612 792 ] /Parent 9 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+7 0 obj
+<<
+/PageMode /UseNone /Pages 9 0 R /Type /Catalog
+>>
+endobj
+8 0 obj
+<<
+/Author (Agent Token Benchmarks \(@AgentTokenBench\)) /CreationDate (D:20270101134607+00'00') /Creator (ReportLab PDF Library - www.reportlab.com) /Keywords () /ModDate (D:20270101134607+00'00') /Producer (ReportLab PDF Library - www.reportlab.com) 
+  /Subject (unspecified) /Title (agent_rule_lint.py - Quick-Reference Card) /Trapped /False
+>>
+endobj
+9 0 obj
+<<
+/Count 1 /Kids [ 6 0 R ] /Type /Pages
+>>
+endobj
+10 0 obj
+<<
+/Length 9602
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+.972549 .980392 .988235 rg
+n 0 0 612 792 re f*
+.043137 .066667 .12549 rg
+n 0 688 612 104 re f*
+.062745 .72549 .505882 rg
+n 0 684 612 4 re f*
+.062745 .72549 .505882 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 36 762 Tm (OPEN-SOURCE CLI QUICK-REFERENCE CARD  |  PYTHON 3.11+ STDLIB ONLY  |  MIT) Tj T* ET
+1 1 1 rg
+BT /F2 21 Tf 25.2 TL ET
+BT 1 0 0 1 36 736 Tm (agent_rule_lint.py) Tj T* ET
+.796078 .835294 .882353 rg
+BT /F1 10.5 Tf 12.6 TL ET
+BT 1 0 0 1 36 716 Tm (Static Linter & Token-Budget Auditor for AGENTS.md, CLAUDE.md, GEMINI.md & Scoped Rules) Tj T* ET
+.580392 .639216 .721569 rg
+BT /F3 8.5 Tf 10.2 TL ET
+BT 1 0 0 1 36 699 Tm (github.com/Auu34tt/agent-token-benchmarks/blob/main/tools/agent_rule_lint.py) Tj T* ET
+.058824 .090196 .164706 rg
+BT /F2 11.5 Tf 13.8 TL ET
+BT 1 0 0 1 36 662 Tm (1. Quick Start & Essential CLI Flags) Tj T* ET
+.796078 .835294 .882353 RG
+.75 w
+n 36 658 m 576 658 l S
+.058824 .090196 .164706 rg
+n
+41 614 m
+571 614 l
+573.764 614 576 616.236 576 619 c
+576 645 l
+576 647.764 573.764 650 571 650 c
+41 650 l
+38.236 650 36 647.764 36 645 c
+36 619 l
+36 616.236 38.236 614 41 614 c
+h
+f*
+.203922 .827451 .6 rg
+BT /F4 9 Tf 10.8 TL ET
+BT 1 0 0 1 46 635 Tm ($ python3 tools/agent_rule_lint.py . --strict) Tj T* ET
+.580392 .639216 .721569 rg
+BT /F3 8.5 Tf 10.2 TL ET
+BT 1 0 0 1 46 622 Tm ($ python3 tools/agent_rule_lint.py . --format markdown   |   --format json   |   --self-test) Tj T* ET
+.015686 .470588 .341176 rg
+BT /F4 8.5 Tf 10.2 TL ET
+BT 1 0 0 1 42 598 Tm (--format text|json|markdown) Tj T* ET
+.2 .254902 .333333 rg
+BT /F1 8.5 Tf 10.2 TL ET
+BT 1 0 0 1 215 598 Tm (Output human report, CI JSON, or PR summary table \(default: text\)) Tj T* ET
+.015686 .470588 .341176 rg
+BT /F4 8.5 Tf 10.2 TL ET
+BT 1 0 0 1 42 584 Tm (--max-bytes 24000) Tj T* ET
+.2 .254902 .333333 rg
+BT /F1 8.5 Tf 10.2 TL ET
+BT 1 0 0 1 215 584 Tm (Hard per-file byte ceiling \(Google Antigravity truncates past 24,000 B\)) Tj T* ET
+.015686 .470588 .341176 rg
+BT /F4 8.5 Tf 10.2 TL ET
+BT 1 0 0 1 42 570 Tm (--max-lines 200) Tj T* ET
+.2 .254902 .333333 rg
+BT /F1 8.5 Tf 10.2 TL ET
+BT 1 0 0 1 215 570 Tm (Adherence line ceiling \(Claude Code recommends < 200 lines per file\)) Tj T* ET
+.015686 .470588 .341176 rg
+BT /F4 8.5 Tf 10.2 TL ET
+BT 1 0 0 1 42 556 Tm (--max-words 28) Tj T* ET
+.2 .254902 .333333 rg
+BT /F1 8.5 Tf 10.2 TL ET
+BT 1 0 0 1 215 556 Tm (Flag verbose single-line instructions \(> 28 words dilutes adherence\)) Tj T* ET
+.015686 .470588 .341176 rg
+BT /F4 8.5 Tf 10.2 TL ET
+BT 1 0 0 1 42 542 Tm (--strict) Tj T* ET
+.2 .254902 .333333 rg
+BT /F1 8.5 Tf 10.2 TL ET
+BT 1 0 0 1 215 542 Tm (Exit code 1 on any ERROR or WARN \(drop into GitHub Actions / pre-commit\)) Tj T* ET
+.058824 .090196 .164706 rg
+BT /F2 11.5 Tf 13.8 TL ET
+BT 1 0 0 1 36 516 Tm (2. The 7 Static Smells Checked Automatically) Tj T* ET
+.796078 .835294 .882353 RG
+.75 w
+n 36 512 m 576 512 l S
+.862745 .14902 .14902 rg
+n
+38 493 m
+74 493 l
+75.1056 493 76 493.8944 76 495 c
+76 503 l
+76 504.1056 75.1056 505 74 505 c
+38 505 l
+36.8944 505 36 504.1056 36 503 c
+36 495 l
+36 493.8944 36.8944 493 38 493 c
+h
+f*
+1 1 1 rg
+BT /F2 7 Tf 8.4 TL ET
+BT 1 0 0 1 43.3615 496.5 Tm (ERROR) Tj T* ET
+.058824 .090196 .164706 rg
+BT /F4 8.2 Tf 9.84 TL ET
+BT 1 0 0 1 84 496 Tm (VOLATILE_HEADER) Tj T* ET
+.2 .254902 .333333 rg
+BT /F1 8.2 Tf 9.84 TL ET
+BT 1 0 0 1 215 496 Tm (Timestamps, Git SHAs, Build # at top -> busts 0.05x prompt cache every turn \(20x-40x spike\)) Tj T* ET
+.862745 .14902 .14902 rg
+n
+38 476 m
+74 476 l
+75.1056 476 76 476.8944 76 478 c
+76 486 l
+76 487.1056 75.1056 488 74 488 c
+38 488 l
+36.8944 488 36 487.1056 36 486 c
+36 478 l
+36 476.8944 36.8944 476 38 476 c
+h
+f*
+1 1 1 rg
+BT /F2 7 Tf 8.4 TL ET
+BT 1 0 0 1 43.3615 479.5 Tm (ERROR) Tj T* ET
+.058824 .090196 .164706 rg
+BT /F4 8.2 Tf 9.84 TL ET
+BT 1 0 0 1 84 479 Tm (ANTIGRAVITY_24KB_CAP) Tj T* ET
+.2 .254902 .333333 rg
+BT /F1 8.2 Tf 9.84 TL ET
+BT 1 0 0 1 215 479 Tm (Effective bytes > 24,000 B -> tail rules silently dropped \(benchmark lost 25% of rules\)) Tj T* ET
+.862745 .14902 .14902 rg
+n
+38 459 m
+74 459 l
+75.1056 459 76 459.8944 76 461 c
+76 469 l
+76 470.1056 75.1056 471 74 471 c
+38 471 l
+36.8944 471 36 470.1056 36 469 c
+36 461 l
+36 459.8944 36.8944 459 38 459 c
+h
+f*
+1 1 1 rg
+BT /F2 7 Tf 8.4 TL ET
+BT 1 0 0 1 43.3615 462.5 Tm (ERROR) Tj T* ET
+.058824 .090196 .164706 rg
+BT /F4 8.2 Tf 9.84 TL ET
+BT 1 0 0 1 84 462 Tm (CONFLICTING_DIRECTIVE) Tj T* ET
+.2 .254902 .333333 rg
+BT /F1 8.2 Tf 9.84 TL ET
+BT 1 0 0 1 215 462 Tm (Contradictory directives in same file \(e.g., 'run npm' vs 'never run npm'\)) Tj T* ET
+.85098 .466667 .023529 rg
+n
+38 442 m
+74 442 l
+75.1056 442 76 442.8944 76 444 c
+76 452 l
+76 453.1056 75.1056 454 74 454 c
+38 454 l
+36.8944 454 36 453.1056 36 452 c
+36 444 l
+36 442.8944 36.8944 442 38 442 c
+h
+f*
+1 1 1 rg
+BT /F2 7 Tf 8.4 TL ET
+BT 1 0 0 1 45.115 445.5 Tm (WARN) Tj T* ET
+.058824 .090196 .164706 rg
+BT /F4 8.2 Tf 9.84 TL ET
+BT 1 0 0 1 84 445 Tm (EAGER_IMPORT) Tj T* ET
+.2 .254902 .333333 rg
+BT /F1 8.2 Tf 9.84 TL ET
+BT 1 0 0 1 215 445 Tm (@docs/*.md imports load eagerly at boot \(0 tokens saved\); resolves & sums imported bytes) Tj T* ET
+.85098 .466667 .023529 rg
+n
+38 425 m
+74 425 l
+75.1056 425 76 425.8944 76 427 c
+76 435 l
+76 436.1056 75.1056 437 74 437 c
+38 437 l
+36.8944 437 36 436.1056 36 435 c
+36 427 l
+36 425.8944 36.8944 425 38 425 c
+h
+f*
+1 1 1 rg
+BT /F2 7 Tf 8.4 TL ET
+BT 1 0 0 1 45.115 428.5 Tm (WARN) Tj T* ET
+.058824 .090196 .164706 rg
+BT /F4 8.2 Tf 9.84 TL ET
+BT 1 0 0 1 84 428 Tm (CLAUDE_200_LINE_CAP) Tj T* ET
+.2 .254902 .333333 rg
+BT /F1 8.2 Tf 9.84 TL ET
+BT 1 0 0 1 215 428 Tm (Root file > 200 lines -> lower instruction adherence; move domain rules to scoped globs) Tj T* ET
+.85098 .466667 .023529 rg
+n
+38 408 m
+74 408 l
+75.1056 408 76 408.8944 76 410 c
+76 418 l
+76 419.1056 75.1056 420 74 420 c
+38 420 l
+36.8944 420 36 419.1056 36 418 c
+36 410 l
+36 408.8944 36.8944 408 38 408 c
+h
+f*
+1 1 1 rg
+BT /F2 7 Tf 8.4 TL ET
+BT 1 0 0 1 45.115 411.5 Tm (WARN) Tj T* ET
+.058824 .090196 .164706 rg
+BT /F4 8.2 Tf 9.84 TL ET
+BT 1 0 0 1 84 411 Tm (DERIVABLE_DUMP) Tj T* ET
+.2 .254902 .333333 rg
+BT /F1 8.2 Tf 9.84 TL ET
+BT 1 0 0 1 215 411 Tm (Static repo trees \(>=10 lines\) or package dumps \(>=8 deps\) agents can query via ls/cat) Tj T* ET
+.007843 .517647 .780392 rg
+n
+38 391 m
+74 391 l
+75.1056 391 76 391.8944 76 393 c
+76 401 l
+76 402.1056 75.1056 403 74 403 c
+38 403 l
+36.8944 403 36 402.1056 36 401 c
+36 393 l
+36 391.8944 36.8944 391 38 391 c
+h
+f*
+1 1 1 rg
+BT /F2 7 Tf 8.4 TL ET
+BT 1 0 0 1 47.6385 394.5 Tm (INFO) Tj T* ET
+.058824 .090196 .164706 rg
+BT /F4 8.2 Tf 9.84 TL ET
+BT 1 0 0 1 84 394 Tm (VERBOSE_RULE) Tj T* ET
+.2 .254902 .333333 rg
+BT /F1 8.2 Tf 9.84 TL ET
+BT 1 0 0 1 215 394 Tm (Rule lines > 28 words -> tighten to crisp, scannable imperative bullets) Tj T* ET
+.058824 .090196 .164706 rg
+BT /F2 11.5 Tf 13.8 TL ET
+BT 1 0 0 1 36 367 Tm (3. Before vs. After \(Measured Instruction-Prefix Scope Only\)) Tj T* ET
+.796078 .835294 .882353 RG
+.75 w
+n 36 363 m 576 363 l S
+.996078 .94902 .94902 rg
+.988235 .647059 .647059 RG
+n
+41 283 m
+291 283 l
+293.764 283 296 285.236 296 288 c
+296 350 l
+296 352.764 293.764 355 291 355 c
+41 355 l
+38.236 355 36 352.764 36 350 c
+36 288 l
+36 285.236 38.236 283 41 283 c
+h
+B*
+.6 .105882 .105882 rg
+BT /F2 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 46 339 Tm (BEFORE: Bloated Monolith \(+2 @imports\)) Tj T* ET
+.498039 .113725 .113725 rg
+BT /F3 8.2 Tf 9.84 TL ET
+BT 1 0 0 1 46 325 Tm (Startup: 34,278 B | 8,570 est. tokens) Tj T* ET
+BT 1 0 0 1 46 312 Tm (20-Turn Cost: 214,250 units \(uncached\)) Tj T* ET
+BT 1 0 0 1 46 299 Tm (Smells: 6/6 | 24KB Cap: 25% info-loss) Tj T* ET
+.92549 .992157 .960784 rg
+.431373 .905882 .717647 RG
+n
+321 283 m
+571 283 l
+573.764 283 576 285.236 576 288 c
+576 350 l
+576 352.764 573.764 355 571 355 c
+321 355 l
+318.236 355 316 352.764 316 350 c
+316 288 l
+316 285.236 318.236 283 321 283 c
+h
+B*
+.023529 .372549 .27451 rg
+BT /F2 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 326 339 Tm (AFTER: Modular Split \(Root + Path Rules\)) Tj T* ET
+.023529 .305882 .231373 rg
+BT /F3 8.2 Tf 9.84 TL ET
+BT 1 0 0 1 326 325 Tm (Startup: 657 B \(-98.1%\) | 165 est. tok) Tj T* ET
+BT 1 0 0 1 326 312 Tm (20-Turn Cost: 488.5 units \(-99.8%\)) Tj T* ET
+BT 1 0 0 1 326 299 Tm (Smells: 0/6 | 24KB Cap: 0.0% info-loss) Tj T* ET
+.058824 .090196 .164706 rg
+BT /F2 11.5 Tf 13.8 TL ET
+BT 1 0 0 1 36 263 Tm (4. Drop-In CI Gate & Common Traps) Tj T* ET
+.796078 .835294 .882353 RG
+.75 w
+n 36 259 m 576 259 l S
+.058824 .090196 .164706 rg
+n
+41 201 m
+306 201 l
+308.764 201 311 203.236 311 206 c
+311 246 l
+311 248.764 308.764 251 306 251 c
+41 251 l
+38.236 251 36 248.764 36 246 c
+36 206 l
+36 203.236 38.236 201 41 201 c
+h
+f*
+.886275 .909804 .941176 rg
+BT /F3 8 Tf 9.6 TL ET
+BT 1 0 0 1 44 239 Tm (# .github/workflows/agent-rules.yml) Tj T* ET
+BT 1 0 0 1 44 227 Tm (- name: Lint Agent Instruction Files) Tj T* ET
+BT 1 0 0 1 44 215 Tm (  run: python3 tools/agent_rule_lint.py . --strict) Tj T* ET
+.117647 .160784 .231373 rg
+BT /F2 8.5 Tf 10.2 TL ET
+BT 1 0 0 1 324 241 Tm (3 Traps to Avoid:) Tj T* ET
+BT /F1 8 Tf 9.6 TL ET
+.2 .254902 .333333 rg
+BT 1 0 0 1 324 229 Tm (1. @import does NOT lazy-load \(loads eagerly at boot\).) Tj T* ET
+BT 1 0 0 1 324 217 Tm (2. HTML <!-- comments --> are stripped \(0 tok in Claude\).) Tj T* ET
+BT 1 0 0 1 324 205 Tm (3. If all domains trigger in 1 session, Modular ties Trimmed.) Tj T* ET
+.796078 .835294 .882353 RG
+n 36 38 m 576 38 l S
+.392157 .454902 .545098 rg
+BT /F1 8 Tf 9.6 TL ET
+BT 1 0 0 1 36 24 Tm (Agent Token Benchmarks  |  Telegram: t.me/AgentTokenBench  |  GitHub: Auu34tt/agent-token-benchmarks) Tj T* ET
+BT 1 0 0 1 473.288 24 Tm (Scope: Instruction prefix only) Tj T* ET
+ 
+endstream
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000073 00000 n 
+0000000134 00000 n 
+0000000241 00000 n 
+0000000353 00000 n 
+0000000458 00000 n 
+0000000568 00000 n 
+0000000762 00000 n 
+0000000830 00000 n 
+0000001193 00000 n 
+0000001252 00000 n 
+trailer
+<<
+/ID 
+[<6e1300242d161fd9bbe1c62d4221ba49><6e1300242d161fd9bbe1c62d4221ba49>]
+% ReportLab generated PDF document -- digest (http://www.reportlab.com)
+
+/Info 8 0 R
+/Root 7 0 R
+/Size 11
+>>
+startxref
+10906
+%%EOF
