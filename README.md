@@ -45,6 +45,7 @@ flowchart LR
 | **004** | 2026-12-30 | `unittest` failure-only output filter (120-test suite + 12-turn debug loop) | 3-state failure-only Python filter (strips passing lines & `INFO` logs, keeps user frames & diffs) | **-97.2%** single run (`68,831 -> 1,920` bytes / `~17,208 -> ~480` est. tokens; **35.85×** smaller); **-79.5%** 12-turn cached loop (**4.88×**) | Passes (`0.0%` loss): keeps all failing test names, `file:line`, assertion diffs & totals (naive 1-line control fails at `50.0%` loss) | [README.md](benchmarks/004_unittest_failure_only_filter/README.md) · [bench.py](benchmarks/004_unittest_failure_only_filter/bench.py) · [results.json](benchmarks/004_unittest_failure_only_filter/results.json) · [chart.svg](benchmarks/004_unittest_failure_only_filter/chart.svg) |
 | **005** | 2026-12-31 | Deferred `tool_search` vs. Eager 60-tool MCP dump vs. Dynamic RAG prefilter (15-turn cached session) | Pin static `tool_search` + sorted tool-name index; lazy-load needed schemas via append-only tool responses (`limit=5`) | **-96.3%** prefix (`48,852 -> 1,791` bytes / `12,213 -> 448` est. tokens); **-45.8%** 15-turn cached cost vs. Eager (**-57.0%** vs. Dynamic RAG, which costs **+25.9%** more due to 4 cache busts) | Passes (`0.0%` loss on 5/5 used tools); edge-case `"list"` matched 21 tools — mitigated by `limit=5` + server-slug prefix | [README.md](benchmarks/005_lazy_vs_eager_mcp_tool_search/README.md) · [bench.py](benchmarks/005_lazy_vs_eager_mcp_tool_search/bench.py) · [results.json](benchmarks/005_lazy_vs_eager_mcp_tool_search/results.json) · [chart.svg](benchmarks/005_lazy_vs_eager_mcp_tool_search/chart.svg) |
 | **006** | 2026-12-31 | TOON vs. JSON vs. YAML vs. TSV vs. Markdown Table + delimiter-injection fuzz audit | Route uniform flat tables (`>= 5` rows) to spec-quoted TOON; route nested/irregular trees to `JSON-Compact` | **-68.3%** on flat 60-row tables (`2,441 -> 775` est. tokens; **-55.0%** vs. Compact); **JSON-Compact beats TOON by 25.3%** on nested trees (`942` vs. `1,180` est. tokens) | Passes (`0.0%` loss on 12/12 fuzz cases for JSON & quoted TOON); Markdown Table loses `75.0%` & naive TSV loses `83.3%` | [README.md](benchmarks/006_serialization_format_matrix/README.md) · [bench.py](benchmarks/006_serialization_format_matrix/bench.py) · [results.json](benchmarks/006_serialization_format_matrix/results.json) · [chart.svg](benchmarks/006_serialization_format_matrix/chart.svg) |
+| **007** | 2027-01-01 | `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` bloat & 6-smell static linter vs. modular path-scoped split | Keep root card `< 25` lines; move domain rules to `.claude/rules/` / `.agents/rules/` glob files; strip volatile headers & eager `@imports` | **-98.1%** startup prefix (`34,278 -> 657` bytes / `8,570 -> 165` est. tokens; **-46.4%** vs. Trimmed); **-99.8%** 20-turn typical cached prefix cost (`214,250 -> 488.5` units; **+0.3%** vs. Trimmed when all 3 domains trigger) | Passes (`0.0%` loss, `12/12` invariants preserved); Bloated monolith loses **25.0%** (`INV-09`, `INV-10`, `INV-11`) under Antigravity's `24,000`-byte cap | [README.md](benchmarks/007_agents_md_bloat_linter/README.md) · [bench.py](benchmarks/007_agents_md_bloat_linter/bench.py) · [results.json](benchmarks/007_agents_md_bloat_linter/results.json) · [chart.svg](benchmarks/007_agents_md_bloat_linter/chart.svg) |
 
 ## Deep-Dive Articles (Dev.to)
 
@@ -55,9 +56,9 @@ Long-form reproducible benchmark analyses and optimization guides are published 
 
 ## Upcoming Reproducible Benchmarks
 
-- `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` Bloat & Config-Smell Static Linter
 - `git status` & `git log` Compact Summary Filter
 - Python Traceback & Linter Error Grouping Deduplicator
+- Directory Tree & `rg`-Style Match Grouping
 
 ## License & Visual Mirror
 
