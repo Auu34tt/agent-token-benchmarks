@@ -1,0 +1,230 @@
+{
+  "benchmark": "AGENTS.md / CLAUDE.md / GEMINI.md Bloat & 6-Smell Static Linter",
+  "type": "Automated reproducible benchmark",
+  "scope_note": "Measurements apply strictly to instruction-file prefix tokens and 20-turn prefix cost units, not total monthly bills.",
+  "variants": {
+    "bloated_monolith": {
+      "label": "Bloated Monolith (+2 Eager @imports)",
+      "main_file_metrics": {
+        "utf8_bytes": 25493,
+        "chars": 24553,
+        "lines": 249,
+        "est_tokens": 6374
+      },
+      "startup_metrics": {
+        "utf8_bytes": 34278,
+        "chars": 33338,
+        "lines": 287,
+        "est_tokens": 8570
+      },
+      "scoped_rules_tokens": {},
+      "lint_report": {
+        "total_findings": 49,
+        "categories_triggered": 6,
+        "details": {
+          "volatile_cache_buster": [
+            "L2: Last updated: 2027-01-01 09:42:11 UTC",
+            "L3: Commit: 9f3c2a1b8e7d4012a5c6d8e9f0123456789abcde",
+            "L4: Build #4821"
+          ],
+          "eager_import_overhead": [
+            "docs/style-guide.md",
+            "docs/architecture-overview.md"
+          ],
+          "derivable_repo_dump": [
+            "Directory tree dump (110 lines)",
+            "Dependency list dump (40 packages)"
+          ],
+          "verbose_rule_line": [
+            "L7 (35 words)",
+            "L8 (35 words)",
+            "L180 (43 words)",
+            "L181 (43 words)",
+            "L182 (43 words)",
+            "L183 (43 words)",
+            "L184 (43 words)",
+            "L185 (43 words)",
+            "L186 (43 words)",
+            "L187 (43 words)",
+            "L188 (43 words)",
+            "L189 (43 words)",
+            "L190 (43 words)",
+            "L191 (43 words)",
+            "L192 (43 words)",
+            "L193 (43 words)",
+            "L194 (43 words)",
+            "L195 (43 words)",
+            "L196 (43 words)",
+            "L197 (43 words)",
+            "L198 (43 words)",
+            "L199 (43 words)",
+            "L200 (43 words)",
+            "L201 (43 words)",
+            "L202 (43 words)",
+            "L203 (43 words)",
+            "L204 (43 words)",
+            "L205 (43 words)",
+            "L206 (43 words)",
+            "L207 (43 words)",
+            "L208 (43 words)",
+            "L209 (43 words)",
+            "L210 (43 words)",
+            "L211 (43 words)",
+            "L212 (43 words)",
+            "L213 (43 words)",
+            "L214 (43 words)",
+            "L220 (30 words)"
+          ],
+          "conflicting_directives": [
+            "npm conflict: 'run npm test' vs 'never run npm'",
+            "db test conflict: 'always mock' vs 'never mock'"
+          ],
+          "silent_truncation_risk": [
+            "Exceeds Claude Code 200-line target (249 lines)",
+            "Exceeds Antigravity 24,000-byte cutoff (25,493 bytes -> tail silently truncated)"
+          ]
+        }
+      },
+      "session_20t_typical": {
+        "turns": 20,
+        "raw_prefix_tokens": 171400,
+        "effective_billed_input_units": 214250.0
+      },
+      "session_20t_all_domains": {
+        "turns": 20,
+        "raw_prefix_tokens": 171400,
+        "effective_billed_input_units": 214250.0
+      },
+      "info_loss_full": {
+        "total_invariants": 12,
+        "preserved": 12,
+        "missing": [],
+        "info_loss_pct": 0.0
+      },
+      "info_loss_under_24kb_cap": {
+        "total_invariants": 12,
+        "preserved": 9,
+        "missing": [
+          "INV-09",
+          "INV-10",
+          "INV-11"
+        ],
+        "info_loss_pct": 25.0
+      }
+    },
+    "trimmed_single_file": {
+      "label": "Trimmed Single-File Card",
+      "main_file_metrics": {
+        "utf8_bytes": 1315,
+        "chars": 1315,
+        "lines": 25,
+        "est_tokens": 329
+      },
+      "startup_metrics": {
+        "utf8_bytes": 1230,
+        "chars": 1230,
+        "lines": 26,
+        "est_tokens": 308
+      },
+      "scoped_rules_tokens": {},
+      "lint_report": {
+        "total_findings": 0,
+        "categories_triggered": 0,
+        "details": {
+          "volatile_cache_buster": [],
+          "eager_import_overhead": [],
+          "derivable_repo_dump": [],
+          "verbose_rule_line": [],
+          "conflicting_directives": [],
+          "silent_truncation_risk": []
+        }
+      },
+      "session_20t_typical": {
+        "turns": 20,
+        "raw_prefix_tokens": 6160,
+        "effective_billed_input_units": 677.6
+      },
+      "session_20t_all_domains": {
+        "turns": 20,
+        "raw_prefix_tokens": 6160,
+        "effective_billed_input_units": 677.6
+      },
+      "info_loss_full": {
+        "total_invariants": 12,
+        "preserved": 12,
+        "missing": [],
+        "info_loss_pct": 0.0
+      },
+      "info_loss_under_24kb_cap": {
+        "total_invariants": 12,
+        "preserved": 12,
+        "missing": [],
+        "info_loss_pct": 0.0
+      }
+    },
+    "modular_split": {
+      "label": "Modular Split (Root + Path-Scoped Rules)",
+      "main_file_metrics": {
+        "utf8_bytes": 764,
+        "chars": 764,
+        "lines": 17,
+        "est_tokens": 191
+      },
+      "startup_metrics": {
+        "utf8_bytes": 657,
+        "chars": 657,
+        "lines": 18,
+        "est_tokens": 165
+      },
+      "scoped_rules_tokens": {
+        "billing": 93,
+        "migrations": 84,
+        "release": 51
+      },
+      "lint_report": {
+        "total_findings": 0,
+        "categories_triggered": 0,
+        "details": {
+          "volatile_cache_buster": [],
+          "eager_import_overhead": [],
+          "derivable_repo_dump": [],
+          "verbose_rule_line": [],
+          "conflicting_directives": [],
+          "silent_truncation_risk": []
+        }
+      },
+      "session_20t_typical": {
+        "turns": 20,
+        "raw_prefix_tokens": 3579,
+        "effective_billed_input_units": 488.5
+      },
+      "session_20t_all_domains": {
+        "turns": 20,
+        "raw_prefix_tokens": 4161,
+        "effective_billed_input_units": 679.6
+      },
+      "info_loss_full": {
+        "total_invariants": 12,
+        "preserved": 12,
+        "missing": [],
+        "info_loss_pct": 0.0
+      },
+      "info_loss_under_24kb_cap": {
+        "total_invariants": 12,
+        "preserved": 12,
+        "missing": [],
+        "info_loss_pct": 0.0
+      }
+    }
+  },
+  "reductions": {
+    "trimmed_vs_bloated_startup_tok_pct": 96.4,
+    "modular_vs_bloated_startup_tok_pct": 98.1,
+    "modular_vs_trimmed_startup_tok_pct": 46.4,
+    "trimmed_vs_bloated_20t_typical_pct": 99.7,
+    "modular_vs_bloated_20t_typical_pct": 99.8,
+    "modular_vs_trimmed_20t_typical_pct": 27.9,
+    "modular_vs_trimmed_20t_all_domains_delta_pct": 0.3,
+    "bloated_vs_modular_cost_multiplier": 438.6
+  }
+}
