@@ -35,6 +35,14 @@ flowchart LR
 - **Measured scope only:** Reducing one command's tool output by 50% does **not** mean 50% off your monthly API bill. We only claim what was actually measured.
 - **Information-loss checks:** Every test explicitly checks whether compression or filtering drops errors, stack traces, or critical code context.
 
+## Open-Source CLI Tools & Quick-Reference Cards
+
+Zero-dependency Python 3.11+ utilities ready for local dev, pre-commit hooks, and GitHub Actions:
+
+| Tool | Purpose | One-Line Command | Guide & PDF Cheat Sheet |
+| :--- | :--- | :--- | :--- |
+| [`tools/agent_rule_lint.py`](tools/agent_rule_lint.py) | 7-smell static linter & token-budget auditor for `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.claude/rules/*.md` & `.agents/rules/*.md` (catches volatile cache-busters, eager `@imports`, 24KB truncation, 200-line cap & conflicts) | `python3 tools/agent_rule_lint.py . --strict` | [Full CI Guide](guides/agent-rule-linter.md) · [1-Page PDF Cheat Sheet](cheatsheets/agent-rule-linter-cheatsheet.pdf) |
+
 ## Published Benchmarks
 
 | # | Date (UTC) | Topic | Best Practical Command | Tool Output Reduction | Info-Loss Check | Reproducible Files |
