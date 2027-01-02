@@ -1,0 +1,309 @@
+%PDF-1.4
+%AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R /F3 4 0 R /F4 5 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/BaseFont /Courier-Bold /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+>>
+endobj
+5 0 obj
+<<
+/BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding /Name /F4 /Subtype /Type1 /Type /Font
+>>
+endobj
+6 0 obj
+<<
+/Contents 10 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 9 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+7 0 obj
+<<
+/PageMode /UseNone /Pages 9 0 R /Type /Catalog
+>>
+endobj
+8 0 obj
+<<
+/Author (anonymous) /CreationDate (D:20270102123447+00'00') /Creator (ReportLab PDF Library - www.reportlab.com) /Keywords () /ModDate (D:20270102123447+00'00') /Producer (ReportLab PDF Library - www.reportlab.com) 
+  /Subject (unspecified) /Title (untitled) /Trapped /False
+>>
+endobj
+9 0 obj
+<<
+/Count 1 /Kids [ 6 0 R ] /Type /Pages
+>>
+endobj
+10 0 obj
+<<
+/Length 9833
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+.043137 .066667 .12549 rg
+n 0 749.8898 595.2756 92 re f*
+.062745 .72549 .505882 rg
+n 0 745.8898 595.2756 4 re f*
+1 1 1 rg
+BT /F2 19 Tf 22.8 TL ET
+BT 1 0 0 1 32 801.8898 Tm (WEEKLY AGENT TOKEN-SAVING CHEAT SHEET) Tj T* ET
+.219608 .741176 .972549 rg
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 32 783.8898 Tm (Automated Reproducible Sandbox Benchmarks  |  Week of Jan 2, 2027  |  @AgentTokenBench) Tj T* ET
+.580392 .639216 .721569 rg
+BT /F1 8.5 Tf 10.2 TL ET
+BT 1 0 0 1 32 766.8898 Tm (Targets: Claude Code \(Opus/Sonnet 5.6, Fable 5.2\), OpenAI Codex \(GPT-6.3/6.1\), Google Antigravity, Grok Build \(Cursor\), OpenCode & MCP) Tj T* ET
+.058824 .090196 .164706 rg
+BT /F2 11.5 Tf 13.8 TL ET
+BT 1 0 0 1 32 723.8898 Tm (1. VERIFIED SANDBOX BENCHMARKS \(SCOPE-BOUNDED REDUCTIONS\)) Tj T* ET
+.062745 .72549 .505882 RG
+1.2 w
+n 32 713.8898 m 563.2756 713.8898 l S
+.117647 .160784 .231373 rg
+n 32 690.8898 531.2756 18 re f*
+1 1 1 rg
+BT /F2 8.5 Tf 10.2 TL ET
+BT 1 0 0 1 36 695.8898 Tm (Benchmark Technique) Tj T* ET
+BT 1 0 0 1 169 695.8898 Tm (Measured Savings) Tj T* ET
+BT 1 0 0 1 274 695.8898 Tm (Scope) Tj T* ET
+BT 1 0 0 1 352 695.8898 Tm (Info-Loss) Tj T* ET
+BT 1 0 0 1 406 695.8898 Tm (Key Trap / Trade-Off) Tj T* ET
+.058824 .090196 .164706 rg
+BT /F2 8.1 Tf 9.72 TL ET
+BT 1 0 0 1 36 676.8898 Tm (Path-Scoped Rules Split) Tj T* ET
+.015686 .470588 .341176 rg
+BT 1 0 0 1 169 676.8898 Tm (-98.1% \(-99.8% 20t\)) Tj T* ET
+.2 .254902 .333333 rg
+BT /F1 8 Tf 9.6 TL ET
+BT 1 0 0 1 274 676.8898 Tm (Startup prefix) Tj T* ET
+BT 1 0 0 1 352 676.8898 Tm (0.0%) Tj T* ET
+BT 1 0 0 1 406 676.8898 Tm (24KB silent cutoff in monolith) Tj T* ET
+.945098 .960784 .976471 rg
+n 32 654.8898 531.2756 17 re f*
+.058824 .090196 .164706 rg
+BT /F2 8.1 Tf 9.72 TL ET
+BT 1 0 0 1 36 659.8898 Tm (Failure-Only Test Filter) Tj T* ET
+.015686 .470588 .341176 rg
+BT 1 0 0 1 169 659.8898 Tm (-97.2% \(-79.5% 12t\)) Tj T* ET
+.2 .254902 .333333 rg
+BT /F1 8 Tf 9.6 TL ET
+BT 1 0 0 1 274 659.8898 Tm (Test stdout) Tj T* ET
+BT 1 0 0 1 352 659.8898 Tm (0.0%) Tj T* ET
+BT 1 0 0 1 406 659.8898 Tm (Passing trace bloats loop cache) Tj T* ET
+.058824 .090196 .164706 rg
+BT /F2 8.1 Tf 9.72 TL ET
+BT 1 0 0 1 36 642.8898 Tm (Deferred MCP tool_search) Tj T* ET
+.015686 .470588 .341176 rg
+BT 1 0 0 1 169 642.8898 Tm (-96.3% \(-45.8% 15t\)) Tj T* ET
+.2 .254902 .333333 rg
+BT /F1 8 Tf 9.6 TL ET
+BT 1 0 0 1 274 642.8898 Tm (60-tool prefix) Tj T* ET
+BT 1 0 0 1 352 642.8898 Tm (0.0%) Tj T* ET
+BT 1 0 0 1 406 642.8898 Tm (Dynamic RAG costs +25.9% more) Tj T* ET
+.945098 .960784 .976471 rg
+n 32 620.8898 531.2756 17 re f*
+.058824 .090196 .164706 rg
+BT /F2 8.1 Tf 9.72 TL ET
+BT 1 0 0 1 36 625.8898 Tm (Static Prefix Ordering) Tj T* ET
+.015686 .470588 .341176 rg
+BT 1 0 0 1 169 625.8898 Tm (-89.0% \(9.13x less\)) Tj T* ET
+.2 .254902 .333333 rg
+BT /F1 8 Tf 9.6 TL ET
+BT 1 0 0 1 274 625.8898 Tm (20-turn input) Tj T* ET
+BT 1 0 0 1 352 625.8898 Tm (0.0%) Tj T* ET
+BT 1 0 0 1 406 625.8898 Tm (Top SHA/time busts 0.05x read) Tj T* ET
+.058824 .090196 .164706 rg
+BT /F2 8.1 Tf 9.72 TL ET
+BT 1 0 0 1 36 608.8898 Tm (TOON Flat Table Format) Tj T* ET
+.015686 .470588 .341176 rg
+BT 1 0 0 1 169 608.8898 Tm (-68.3% vs JSON) Tj T* ET
+.2 .254902 .333333 rg
+BT /F1 8 Tf 9.6 TL ET
+BT 1 0 0 1 274 608.8898 Tm (60-row table) Tj T* ET
+BT 1 0 0 1 352 608.8898 Tm (0.0%) Tj T* ET
+BT 1 0 0 1 406 608.8898 Tm (JSON-Compact wins +25.3% nested) Tj T* ET
+.945098 .960784 .976471 rg
+n 32 586.8898 531.2756 17 re f*
+.058824 .090196 .164706 rg
+BT /F2 8.1 Tf 9.72 TL ET
+BT 1 0 0 1 36 591.8898 Tm (MCP Schema anyOf Collapse) Tj T* ET
+.015686 .470588 .341176 rg
+BT 1 0 0 1 169 591.8898 Tm (-65.3% compact) Tj T* ET
+.2 .254902 .333333 rg
+BT /F1 8 Tf 9.6 TL ET
+BT 1 0 0 1 274 591.8898 Tm (Schema JSON) Tj T* ET
+BT 1 0 0 1 352 591.8898 Tm (0.0%) Tj T* ET
+BT 1 0 0 1 406 591.8898 Tm (Keep required/enum/types intact) Tj T* ET
+.058824 .090196 .164706 rg
+BT /F2 8.1 Tf 9.72 TL ET
+BT 1 0 0 1 36 574.8898 Tm (git diff -U1 + Lock Excl.) Tj T* ET
+.015686 .470588 .341176 rg
+BT 1 0 0 1 169 574.8898 Tm (-50.4% payload) Tj T* ET
+.2 .254902 .333333 rg
+BT /F1 8 Tf 9.6 TL ET
+BT 1 0 0 1 274 574.8898 Tm (Diff output) Tj T* ET
+BT 1 0 0 1 352 574.8898 Tm (0.0%) Tj T* ET
+BT 1 0 0 1 406 574.8898 Tm (Skip lockfiles & minified files) Tj T* ET
+.058824 .090196 .164706 rg
+BT /F2 11.5 Tf 13.8 TL ET
+BT 1 0 0 1 32 545.8898 Tm (2. LATE-2026 PROMPT CACHE SURVIVAL RULES \(0.05x READ VS. 1.25x-2.5x WRITE\)) Tj T* ET
+.219608 .741176 .972549 RG
+n 32 535.8898 m 563.2756 535.8898 l S
+.058824 .090196 .164706 rg
+BT /F2 8.8 Tf 10.56 TL ET
+BT 1 0 0 1 36 517.8898 Tm (* Claude Code Silent 1h -> 5m TTL Drop:) Tj T* ET
+.2 .254902 .333333 rg
+BT /F1 8.2 Tf 9.84 TL ET
+BT 1 0 0 1 44 505.8898 Tm (Pay-as-you-go usage credits silently switch TTL from 1h to 5m \(25x cost spike after 6-min pauses\).) Tj T* ET
+BT 1 0 0 1 44 494.8898 Tm (Inspect live bucket via `claude -p "hello" --output-format json` \(ephemeral_1h vs ephemeral_5m\). Only pin) Tj T* ET
+BT 1 0 0 1 44 483.8898 Tm (promptCacheTtl="1h" \(2.0x write\) when expecting 2+ reads.) Tj T* ET
+.058824 .090196 .164706 rg
+BT /F2 8.8 Tf 10.56 TL ET
+BT 1 0 0 1 36 469.8898 Tm (* OpenAI Codex 0-Token Suffix Miss:) Tj T* ET
+.2 .254902 .333333 rg
+BT /F1 8.2 Tf 9.84 TL ET
+BT 1 0 0 1 44 457.8898 Tm (Mutating even 20 dynamic tokens at the end of a 15K-token prompt without explicit cache breakpoints can) Tj T* ET
+BT 1 0 0 1 44 446.8898 Tm (return 0 cached tokens. Fix: mark an explicit cache breakpoint or preserve prior turns via append-only) Tj T* ET
+BT 1 0 0 1 44 435.8898 Tm (state deltas.) Tj T* ET
+.058824 .090196 .164706 rg
+BT /F2 8.8 Tf 10.56 TL ET
+BT 1 0 0 1 36 421.8898 Tm (* Keep Mid-Session Cache Intact:) Tj T* ET
+.2 .254902 .333333 rg
+BT /F1 8.2 Tf 9.84 TL ET
+BT 1 0 0 1 44 409.8898 Tm (Use /rewind instead of /compact to abandon a dead end \(returns to an already-cached prefix\). Editing) Tj T* ET
+BT 1 0 0 1 44 398.8898 Tm (CLAUDE.md mid-session keeps the cache warm until /clear or restart; switching /model or adding MCP) Tj T* ET
+BT 1 0 0 1 44 387.8898 Tm (servers mid-session busts the whole prefix.) Tj T* ET
+.058824 .090196 .164706 rg
+BT /F2 8.8 Tf 10.56 TL ET
+BT 1 0 0 1 36 373.8898 Tm (* Modular Rules Under 200 Lines / 24KB:) Tj T* ET
+.2 .254902 .333333 rg
+BT /F1 8.2 Tf 9.84 TL ET
+BT 1 0 0 1 44 361.8898 Tm (Split monolithic AGENTS.md / CLAUDE.md / GEMINI.md into a slim root \(<1KB\) + path-scoped) Tj T* ET
+BT 1 0 0 1 44 350.8898 Tm (.claude/rules/*.md or .agents/rules/ files. Avoid eager @imports at session startup.) Tj T* ET
+.058824 .090196 .164706 rg
+BT /F2 11.5 Tf 13.8 TL ET
+BT 1 0 0 1 32 330.8898 Tm (3. COPY-PASTE COMMANDS & PRE-SESSION CHECKLIST) Tj T* ET
+.960784 .619608 .043137 RG
+n 32 320.8898 m 563.2756 320.8898 l S
+.058824 .090196 .164706 rg
+n
+38 164.8898 m
+301 164.8898 l
+304.3168 164.8898 307 167.573 307 170.8898 c
+307 306.8898 l
+307 310.2066 304.3168 312.8898 301 312.8898 c
+38 312.8898 l
+34.6832 312.8898 32 310.2066 32 306.8898 c
+32 170.8898 l
+32 167.573 34.6832 164.8898 38 164.8898 c
+h
+f*
+.062745 .72549 .505882 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 42 296.8898 Tm (HIGH-IMPACT CLI COMMANDS) Tj T* ET
+.580392 .639216 .721569 rg
+BT /F1 7.8 Tf 9.36 TL ET
+BT 1 0 0 1 42 278.8898 Tm (# 1. Compact git diff \(-50.4%\):) Tj T* ET
+.972549 .980392 .988235 rg
+BT /F3 7.6 Tf 9.12 TL ET
+BT 1 0 0 1 42 267.8898 Tm (git diff -U1 -- . ':!package-lock.json' ':!*.lock') Tj T* ET
+.580392 .639216 .721569 rg
+BT /F1 7.8 Tf 9.36 TL ET
+BT 1 0 0 1 42 249.8898 Tm (# 2. Check live Claude cache TTL:) Tj T* ET
+.972549 .980392 .988235 rg
+BT /F3 7.6 Tf 9.12 TL ET
+BT 1 0 0 1 42 238.8898 Tm (claude -p "hello" --output-format json) Tj T* ET
+.580392 .639216 .721569 rg
+BT /F1 7.8 Tf 9.36 TL ET
+BT 1 0 0 1 42 220.8898 Tm (# 3. Slim MCP tool schemas \(-66.9%\):) Tj T* ET
+.972549 .980392 .988235 rg
+BT /F3 7.6 Tf 9.12 TL ET
+BT 1 0 0 1 42 209.8898 Tm (python3 tools/mcp_schema_slim.py tools.json) Tj T* ET
+.580392 .639216 .721569 rg
+BT /F1 7.8 Tf 9.36 TL ET
+BT 1 0 0 1 42 191.8898 Tm (# 4. Failure-only test runner \(-97.2%\):) Tj T* ET
+.972549 .980392 .988235 rg
+BT /F3 7.6 Tf 9.12 TL ET
+BT 1 0 0 1 42 180.8898 Tm (pytest -q --tb=short --no-header) Tj T* ET
+.972549 .980392 .988235 rg
+.796078 .835294 .882353 RG
+.8 w
+n
+324 164.8898 m
+557.2756 164.8898 l
+560.5924 164.8898 563.2756 167.573 563.2756 170.8898 c
+563.2756 306.8898 l
+563.2756 310.2066 560.5924 312.8898 557.2756 312.8898 c
+324 312.8898 l
+320.6832 312.8898 318 310.2066 318 306.8898 c
+318 170.8898 l
+318 167.573 320.6832 164.8898 324 164.8898 c
+h
+B*
+.058824 .090196 .164706 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 328 296.8898 Tm (60-SECOND PRE-SESSION AUDIT) Tj T* ET
+BT /F1 8.1 Tf 9.72 TL ET
+.117647 .160784 .231373 rg
+BT 1 0 0 1 328 278.8898 Tm ([ ] Freeze static system prompt + tools at top) Tj T* ET
+BT 1 0 0 1 328 262.8898 Tm ([ ] Move timestamps, Git SHAs & logs to last turn) Tj T* ET
+BT 1 0 0 1 328 246.8898 Tm ([ ] Enable deferred tool_search \(>10 MCP tools\)) Tj T* ET
+BT 1 0 0 1 328 230.8898 Tm ([ ] Keep root CLAUDE.md / AGENTS.md under 1 KB) Tj T* ET
+BT 1 0 0 1 328 214.8898 Tm ([ ] Pick model & effort before Turn 1) Tj T* ET
+BT 1 0 0 1 328 198.8898 Tm ([ ] Run /compact while cache is warm, not idle) Tj T* ET
+BT 1 0 0 1 328 182.8898 Tm ([ ] Use JSON-Compact for nested trees; TOON flat) Tj T* ET
+.796078 .835294 .882353 RG
+n 32 54 m 563.2756 54 l S
+.278431 .333333 .411765 rg
+BT /F4 7.5 Tf 9 TL ET
+BT 1 0 0 1 32 41 Tm (Honesty & Scope Note: All percentages reflect exact UTF-8 byte & estimated token reductions on the isolated target prefix/output in sandbox) Tj T* ET
+BT 1 0 0 1 32 31 Tm (reproductions--not total monthly IDE billing. Full Python 3.11 scripts & raw results: github.com/Auu34tt/agent-token-benchmarks) Tj T* ET
+.058824 .090196 .164706 rg
+BT /F2 8 Tf 9.6 TL ET
+BT 1 0 0 1 263.6596 17 Tm (Telegram: t.me/AgentTokenBench  |  GitHub: Auu34tt/agent-token-benchmarks) Tj T* ET
+ 
+endstream
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000073 00000 n 
+0000000134 00000 n 
+0000000241 00000 n 
+0000000353 00000 n 
+0000000463 00000 n 
+0000000578 00000 n 
+0000000782 00000 n 
+0000000850 00000 n 
+0000001146 00000 n 
+0000001205 00000 n 
+trailer
+<<
+/ID 
+[<02f8cd36e99a6125623e4d456a1efa2e><02f8cd36e99a6125623e4d456a1efa2e>]
+% ReportLab generated PDF document -- digest (http://www.reportlab.com)
+
+/Info 8 0 R
+/Root 7 0 R
+/Size 11
+>>
+startxref
+11090
+%%EOF
