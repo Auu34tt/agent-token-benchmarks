@@ -44,6 +44,10 @@ Zero-dependency Python 3.11+ utilities ready for local dev, pre-commit hooks, an
 | [`tools/mcp_schema_slim.py`](tools/mcp_schema_slim.py) | MCP `tools/list` schema slimmer, deterministic Prompt-Cache order auditor (`CACHE-01`) & 0%-loss contract verifier (`-66.9%` compact / `-45.6%` pretty on 24-tool Pydantic/FastMCP demo) | `python3 tools/mcp_schema_slim.py --demo --audit --verify` | [Full CI Guide](guides/mcp-schema-slimmer.md) · [1-Page PDF Cheat Sheet](cheatsheets/mcp-schema-slim-cheatsheet.pdf) |
 | [`tools/agent_rule_lint.py`](tools/agent_rule_lint.py) | 7-smell static linter & token-budget auditor for `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.claude/rules/*.md` & `.agents/rules/*.md` (catches volatile cache-busters, eager `@imports`, 24KB truncation, 200-line cap & conflicts) | `python3 tools/agent_rule_lint.py . --strict` | [Full CI Guide](guides/agent-rule-linter.md) · [1-Page PDF Cheat Sheet](cheatsheets/agent-rule-linter-cheatsheet.pdf) |
 
+### Weekly Printable Cheat Sheets
+
+- **2027-01-02:** [Weekly Agent Token-Saving Cheat Sheet (1-Page PDF)](cheatsheets/weekly-agent-token-cheatsheet-2027-01-02.pdf) — All 7 verified sandbox benchmarks, late-2026 Prompt Cache survival rules (Claude Code 1h→5m TTL drop & OpenAI Codex 0-token suffix miss), copy-paste CLI commands & 60-second pre-session audit.
+
 ## Published Benchmarks
 
 | # | Date (UTC) | Topic | Best Practical Command | Tool Output Reduction | Info-Loss Check | Reproducible Files |
